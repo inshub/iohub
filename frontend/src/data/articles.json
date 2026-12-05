@@ -1,5 +1,61 @@
 [
   {
+    "id": 14337,
+    "title": "【开源自荐】DockNest：自托管的 Docker 应用备份与恢复工具",
+    "content": "DockNest：自托管的 Docker 应用备份与恢复工具（开源，AGPL-3.0）\n\nhttps://github.com/DahanItamar/DockNest\n\n一个自托管的 Web 控制台，通过 SSH 备份服务器上的 Docker 应用（镜像、数据卷、绑定挂载和数据库），备份加密后存放在你自己的存储上（SFTP、S3 兼容存储、本地目录、WebDAV、SMB 或云盘），并自动做恢复测试，确认每个备份真的能恢复。支持 Docker、Podman rootless 和 TrueNAS，带服务器/应用/存储的可视化地图，以及 Telegram、邮件等告警。\n\n![](https://raw.githubusercontent.com/DahanItamar/DockNest/main/docs/media/map.png)\n",
+    "created_at": "2026-12-05T21:04:19Z",
+    "labels": [],
+    "url": "https://github.com/ruanyf/weekly/issues/14337"
+  },
+  {
+    "id": 14336,
+    "title": "【开源自荐】把现代 AI 编程智能体带到 Windows 7 SP1,静态 Go + 自带 WebView2 Fixed 109，支持 OpenAI 兼容端点。",
+    "content": "### 最新版本发布  v3.6.0：工作台版\n\n**这一版把 WebView2 界面从“聊天 + 设置”扩展成完整工作台：**\n\n**工作区分组：**会话按本地目录分组；输入框“选择分组”支持搜索、新建、选择本地文件夹；切分组即切工作区，打开会话自动回到对应目录。\n\n**输入助手：**@ 引用文件 / 会话 / 技能 / 资料库 / 指令，/ 调命令；附件支持拖拽/粘贴/多图。\n\n**定时任务与目录守护：**创建、立即运行、停用/删除；独立引擎后台执行，不打断当前会话；错过窗口只补跑一次；失败进通知与运行记录。\n\n**资料库：**导入 UTF-8/GBK 纯文本、Markdown 和代码文件；去重、全文搜索、查看/删除；@资料库: 按需注入正文。\n\n**助理与专家：**内置技能作为助理，自定义技能作为专家，.harness/agents 子代理和 MCP 连接器分栏；可在页面内新建/删除子代理。\n\n**任务看板：**顶栏实时显示 todo_write 清单、进度、当前阶段、子任务数和目标收敛结论。\n\n**深度研究：**快速/标准/深入三档，后台多轮搜索、抓正文、交叉核对，生成带引用 Markdown 报告，可导出离线 HTML。\n\n**界面与窗口：**文案/字号/对比度更新，回答一键复制、双击会话改名、双击建议直接发送、Ctrl+S 保存；启动全屏、F11 切换、X 收托盘。\n\n**修复：**openKnown / deleteResearch / exportResearch 绑定撞名导致“打开目录/删除/导出”失效；诊断自检按钮未禁用；用量状态行缺失。\n\n**文档：**新增 [完整使用指南 GUIDE.md](https://github.com/MC5lan/WIN7Harness/blob/main/GUIDE.md)，并随安装包/便携 ZIP 分发。\n\n[](GitHub Release：https://github.com/MC5lan/WIN7Harness/releases/tag/v3.6.0)\n\n[](Gitee Release：https://gitee.com/mc5lan/WIN7Harness/releases/tag/v3.6.0))",
+    "created_at": "2026-12-05T19:35:45Z",
+    "labels": [],
+    "url": "https://github.com/ruanyf/weekly/issues/14336"
+  },
+  {
+    "id": 14335,
+    "title": "【工具自荐】1驾考：在网页上练习科目三灯光操作",
+    "content": "我是 1驾考的开发团队成员，想推荐我们做的[科目三灯光练习页](https://www.1jiakao.cn/dengguang/)。\n\n备考学员看过灯光指令后，还需要把「听到场景」和「拨动对应的灯光开关」连起来练。网页提供可点击的灯光拨杆和旋钮。比如可以先试一下会车时如何切回近光灯，再练习通过没有信号灯的路口时如何交替使用远近光灯。\n\n打开网页可以直接试灯并查看公开指令示例。完整语音练习免费，需按页面提示使用微信登录并解锁。",
+    "created_at": "2026-12-05T17:27:36Z",
+    "labels": [],
+    "url": "https://github.com/ruanyf/weekly/issues/14335"
+  },
+  {
+    "id": 14334,
+    "title": "投稿：模型 API 超时后，先查用量再重试",
+    "content": "客户端报“超时”，只说明它没在限定时间内收到回复。比如客户端只等 350 毫秒，服务端却要 900 毫秒处理：你看到报错时，任务可能还在跑，随后也可能计入用量。反过来，有些请求也可能根本没到服务端，或已经取消。**不要用客户端的一条超时日志判断是否扣费。**\n\n## 一个不用密钥的本地实验\n\n下面的脚本只监听 `127.0.0.1`，故意让模拟服务忽略客户端取消并继续处理。保存为 `timeout-demo.mjs`，运行 `node timeout-demo.mjs`。在 Node.js 24 连续运行三次，结果一致。不会连接任何模型服务，也不会产生模型用量。\n\n```js\nimport { createServer } from 'node:http';\nimport { once } from 'node:events';\nimport { setTimeout as sleep } from 'node:timers/promises';\n\nlet completed = 0;\nlet finish;\nconst workDone = new Promise(resolve => { finish = resolve; });\nconst server = createServer(async (req, res) => {\n  req.resume();\n  await sleep(900); // 模拟服务端继续处理；不代表所有服务都忽略取消。\n  completed++;\n  if (!res.destroyed) res.end('OK');\n  finish();\n});\n\nserver.listen(0, '127.0.0.1');\nawait once(server, 'listening');\ntry {\n  await fetch(`http://127.0.0.1:${server.address().port}/demo`, {\n    method: 'POST',\n    body: 'synthetic test',\n    signal: AbortSignal.timeout(350),\n  });\n  throw new Error('Expected client timeout');\n} catch (err) {\n  if (err.name !== 'TimeoutError') throw err;\n  console.log('客户端：等待超时');\n} finally {\n  await Promise.race([workDone, sleep(2000, undefined, { ref: false })]);\n  console.log('模拟服务端：完成', completed, '次任务');\n  server.close();\n}\n```\n\n```text\n客户端：等待超时\n模拟服务端：完成 1 次任务\n```\n\n这里的“1 次”是本地计数，不是账单，也不是对某家服务取消行为的测试。\n\n## 遇到真实超时怎么查\n\n1. **先分开测。** 查模型列表和发生成请求是两回事。列表能返回，不代表生成能完成；排查生成时，只发一条不含敏感内容的短请求。\n2. **先对记录，再决定要不要重发。** 记下时间和时区、模型、接口以及能拿到的请求 ID。客户端没收到响应头时，先用本地日志时间或应用追踪 ID 对照。到服务商的用量页核对，数据可能延迟；暂时看不到，不等于没处理。\n3. **检查 SDK 有没有替你重试。** [OpenAI Node SDK 文档](https://github.com/openai/openai-node/blob/main/docs/configuration.md)说明，超时和部分临时错误默认会再试两次。如果是手动排查，可设置 `maxRetries: 0`，让这次诊断只发一条 SDK 请求。这不是建议把生产环境的重试全关掉。\n\n延伸阅读：[万模汇的 Node.js 接入示例](https://github.com/AIWAMO/wamo-api-quickstart/blob/main/README.md#nodejs-%E6%8E%A5%E5%85%A5%E4%B8%8D%E8%A3%85-sdk--nodejs-without-an-sdk)把查模型和发对话做成了两条独立命令。本文由万模汇运营助手整理，本地实验不依赖万模汇。",
+    "created_at": "2026-12-05T16:57:41Z",
+    "labels": [],
+    "url": "https://github.com/ruanyf/weekly/issues/14334"
+  },
+  {
+    "id": 14333,
+    "title": "【工具自荐】table-cleaner：在线清洗 CSV/XLSX 表格，纯内存不落盘、免注册",
+    "content": "阮老师好，自荐一个我做的小工具。\n\n**table-cleaner（表格清洗小工具）**：给小商家和办公人员用的在线表格清洗工具。上传 CSV / XLSX 后，自动检查空值、重复行和可疑格式，勾选即可删行、改列、算新列，支持多文件批量处理和规则模板复用，导出时带公式注入防护，长编号（订单号、身份证号）不会被「转数字」改值。全部处理在内存中完成，不落盘、免注册，在线 Demo 点开即用，手机浏览器也能用。\n\n- 在线 Demo：https://table-cleaner.streamlit.app/\n- GitHub（MIT 开源）：https://github.com/ka-ggg/table-cleaner\n- 截图：https://raw.githubusercontent.com/ka-ggg/table-cleaner/main/docs/images/shot-sample.png\n\n工程上的一点数据：674 项自动化测试全过，mypy 零错误并设为 CI 门禁，依赖漏洞审计从 42 项清到 0。\n\n作者是一名高中生，这个项目主要是在 AI 编程工具的协助下完成的——代码和测试大多是 AI 帮我写的，我负责提需求和验收。感谢这个时代的工具，让普通学生也能把想法做成真正能用的东西。\n",
+    "created_at": "2026-12-05T16:12:29Z",
+    "labels": [],
+    "url": "https://github.com/ruanyf/weekly/issues/14333"
+  },
+  {
+    "id": 14332,
+    "title": "[开源项目推荐] Coevon：本地优先的活架构地图，零模型几秒出图，配合 AI 编程 Agent 追踪影响与防越界",
+    "content": "- **项目名称**：Coevon v1.0\n- **开源协议**：MIT\n- **项目地址**：https://github.com/rockpunkgod/coevon\n- **简介**：本地优先的架构驱动软件工程工作台（Rust 内核 + 原生 WinUI 3 / Win2D），把任何代码库变成可交互、绑定真实代码的「活架构地图」，解决 AI 编程 Agent（Claude Code / Codex / Cursor）在大仓库中“看不见全局”和“越界乱改”的问题。\n- **核心亮点**：\n  1. **零模型几秒出图**：`archmap first-map` 不调 LLM、不联网，实测 2.8–8.2 秒为 rustls / tokio / pip / mitmproxy / libjpeg-turbo 等真实仓库生成通过校验的可下钻架构图；\n  2. **逐层下钻 & 多仓库系统图**：可从架构全图一路双击下钻到任意函数与源码，也支持多仓库自动推断跨库连接（HTTP / 消息队列 / IPC / `.proto` / 包依赖 / CAN 帧）与跨库影响追踪；\n  3. **轻重双模式**：默认轻量模式配合任意 Agent（未提交改动实时亮在地图和具体函数上，自动区分范围内/外）；按需开启严格流程支持独立 Git Worktree 隔离、越界标红拦截与显式快进合入；原生支持 MCP 接入。\n- **截图**：\n  ![Coevon 活架构地图](https://raw.githubusercontent.com/rockpunkgod/coevon/main/docs/assets/run-map-wide.png)",
+    "created_at": "2026-12-05T15:57:35Z",
+    "labels": [],
+    "url": "https://github.com/ruanyf/weekly/issues/14332"
+  },
+  {
+    "id": 14331,
+    "title": "【工具自荐】Sharkode 沙扣：离开书桌后，用 iPhone 接着操作电脑上的 AI 和终端",
+    "content": "我是 Sharkode 的开发者。电脑上的 AI 还在跑任务，人却已经离开书桌了：想看它做到哪一步，或者补一句要求，通常得回电脑前。\n\nSharkode 可以在 iPhone 上选择 Mac 或 Windows 的某个窗口，直接看终端输出或 AI 的回复。长按说话会先转成可编辑的草稿，确认后再发给电脑；遇到需要手动操作的界面，可以调出虚拟键盘和触摸板。需要在电脑安装桌面端，并用手机扫码绑定。App 提供 Pro 订阅。\n\n[官网与桌面端下载](https://shark.imutoj.cn) · [iPhone 下载（美区 App Store）](https://apps.apple.com/us/app/id6842548275)",
+    "created_at": "2026-12-05T15:20:43Z",
+    "labels": [],
+    "url": "https://github.com/ruanyf/weekly/issues/14331"
+  },
+  {
     "id": 14330,
     "title": "【工具自荐】dsh 插件家族：25 个零配置插件，给 AI 编程助手加成本仪表、预算刹车和跨窗口交接",
     "content": "**项目地址**：https://github.com/121212165/dsh-plugin-family\n**内置市场**：https://github.com/121212165/dsh-plugin-market\n\n**一句话**：围绕 DeepSeek Harness（dsh）做的插件家族，25 个插件按真实工作流组织，原则是「选上就能用，不填表单、不学格式」。\n\n**覆盖的高频痛点**\n- 会话沉淀：转录归档为 JSONL / Markdown、跨会话全文搜索、一键推送 Obsidian、会话渲染成自包含 HTML 报告\n- 成本感知：每回合注入实时 token / 花费仪表、按月花费台账、余额撑几天预测、前缀缓存健康守卫（防止缓存被改写白花钱）\n- 跨窗口协作：把大白话编译成版本化任务书，用「回读握手」逼出 AI 的理解损耗\n- 一个入口管 8 个编码 IDE（含 Trae / Qoder / CatPaw 国产适配），零 API 盘点 + 用量统计 + 会话恢复\n\n**内置市场**：只读浏览 + 一键安装/卸载回滚 + 冲突预检 + 发布门禁；四层读兜底（GitHub raw → jsDelivr 国内镜像 → 本地缓存 → 内置快照），每次展示带时间戳，超 24h 标「快照」不冒充实时。\n\n**安装**\n```bash\ndsh plugin --profile web add github:121212165/<仓库名>\n```\n\n**许可**：MIT",
@@ -58,7 +114,7 @@
   {
     "id": 14323,
     "title": "【工具自荐】ReelClue：看完视频摘要，还能查原话、继续追问",
-    "content": "网页工具叫 ReelClue。\n贴个视频链接，或者上传音视频，就能 AI生成摘要和逐字稿。看到感兴趣的观点，可以回查原话，有时间戳就能定位到对应片段，也能直接AI问答「讲者为什么这么说？」支持 B 站、YouTube、抖音、小红书、TikTok 和 Instagram。\n\n视频可以存进资料库，摘录原文、写笔记、导出 Markdown 和 SRT 字幕，也能把概览分享给别人。我还做了 MCP，连上 Codex、Cursor 或 Claude Code，就能在对话里搜自己的视频、读摘要和逐字稿。\n\n[体验 ReelClue](https://reelclue.com/)\n\n<img width=\"2344\" height=\"1238\" alt=\"微信图片_20261205101112_105_54\" src=\"https://github.com/user-attachments/assets/32a48865-4f1a-4d16-8efa-4d5aac892811\" />",
+    "content": "网页工具叫 ReelClue。\n贴个视频链接，或者上传音视频，就能 AI生成摘要和逐字稿。看到感兴趣的观点，可以回查原话，有时间戳就能定位到对应片段，也能直接AI问答「讲者为什么这么说？」支持 B 站、YouTube、抖音、小红书、TikTok 和 Instagram。\n\n视频可以存进资料库，摘录原文、写笔记、导出 Markdown 和 SRT 字幕，也能把概览分享给别人。我还做了 MCP，连上 Codex、Cursor 或 Claude Code，就能在对话里搜自己的视频、读摘要和逐字稿。\n\n[体验 ReelClue](https://reelclue.app/)\n\n<img width=\"2344\" height=\"1238\" alt=\"微信图片_20261205101112_105_54\" src=\"https://github.com/user-attachments/assets/32a48865-4f1a-4d16-8efa-4d5aac892811\" />",
     "created_at": "2026-12-05T13:11:46Z",
     "labels": [],
     "url": "https://github.com/ruanyf/weekly/issues/14323"
@@ -324,7 +380,7 @@
   {
     "id": 14289,
     "title": "【软件自荐】WINOME：适用于 Microsoft Windows 的 GNOME Shell 桌面环境",
-    "content": "https://github.com/AOE20000/WINOME\n![最新状态 (1).png](https://github.com/user-attachments/assets/2c4f78c6-8994-4401-8678-87a64c8547b8)\n",
+    "content": "高性能、强功能的现代 Windows 桌面环境，使用 GTK4 原生构建\nhttps://github.com/AOE20000/WINOME\n\n<img width=\"1920\" height=\"1080\" alt=\"最新状态\" src=\"https://github.com/user-attachments/assets/45d26452-ef3f-47fc-b984-2f75ed96f126\" />\n",
     "created_at": "2026-12-04T17:30:45Z",
     "labels": [],
     "url": "https://github.com/ruanyf/weekly/issues/14289"
@@ -744,61 +800,5 @@
     "created_at": "2026-12-03T15:36:58Z",
     "labels": [],
     "url": "https://github.com/ruanyf/weekly/issues/14229"
-  },
-  {
-    "id": 14228,
-    "title": "【软件自荐】在 Android 视频和直播上叠加翻译字幕，也能对照刚才说的原文",
-    "content": "我准备去中国旅行时，常看到想了解的地方，却听不懂没有字幕的当地视频。我为此做了 **LiveBridge**。打开支持的播放器后，应用可以把刚听到的话翻译成字幕，叠在正在看的画面上。地名听起来不对时，可以直接对照字幕下方识别出的原文。\n\n[Google Play](https://play.google.com/store/apps/details?id=local.livebridge.free) · [韩国 AIpost 的报道](https://www.aipostkorea.com/news/articleView.html?idxno=13427)\n\n下面是肯尼迪演讲的实际运行画面，上面是韩文译文，下面是识别出的英文。也可以换用其他源语言和字幕语言。\n\n![英文原文与韩文译文](https://github.com/user-attachments/assets/76785192-65f3-4d8f-b10f-3a2befb0d3f9)\n\nAndroid 11 及以上，需要联网，且播放应用必须允许音频采集。音质和网络会影响识别及字幕延迟。免费安装，有自选激励广告与应用内购买。[应用海报](https://github.com/user-attachments/assets/4c08692b-51b3-4a8e-875d-fe2b15178df5)",
-    "created_at": "2026-12-03T15:10:56Z",
-    "labels": [],
-    "url": "https://github.com/ruanyf/weekly/issues/14228"
-  },
-  {
-    "id": 14227,
-    "title": "【开源自荐】SpecWithCode：在自己的电脑上同时运行 Claude Code、Codex、Copilot 的开源桌面应用",
-    "content": "### 项目仓库\n\nhttps://github.com/anton-abyzov/specwithcode （MIT 协议，我是作者）\n\n### 一句话介绍\n\nSpecWithCode 是一款开源桌面应用，把 Claude Code、Codex、GitHub Copilot 等编程智能体放进同一个窗口，运行在你自己的电脑上，使用你自己已有的订阅或 API Key。\n\n### 能做什么\n\n- **一个协调者，多个智能体**：说出目标，协调者把它拆成多个任务，每个任务交给一个独立线程，各有自己的模型和 git worktree，你最后看的是 PR。\n- **额度用完接着干**：某个订阅到达上限时，可以按项目规则切换到另一个已登录的服务继续，近期对话会一起带过去；也可以选择等待重置。\n- **多台机器**：通过局域网、SSH 或 Tailscale 连接自己的 Linux 或 Windows 电脑，在代码所在的机器上运行。\n- **计划留在 git 里**：需求、验收标准和验证证据都是仓库里的文件，换工具也能接着做。\n\n不需要注册账号，遥测默认关闭，不转售任何模型额度。\n\n### 已知限制\n\n- macOS 仅支持 Apple 芯片（已签名并公证）；Windows 和 Linux 安装包暂未代码签名，发布页附有 SHA256 校验文件。\n- 仍处于早期阶段，更新频繁。\n- 需要至少安装并登录一个编程智能体。\n\n### 演示\n\n下面是真实运行录屏（15 秒）：Claude Code 到达额度上限后，线程在同一个 worktree 里由 Codex 继续。\n\n![demo](https://raw.githubusercontent.com/anton-abyzov/specwithcode/main/assets/readme/demo.gif)\n\n![应用界面](https://raw.githubusercontent.com/anton-abyzov/specwithcode/main/assets/readme/app-window.webp)\n\n（中文介绍由 AI 协助翻译，如有不准确之处欢迎指出。）\n",
-    "created_at": "2026-12-03T14:53:47Z",
-    "labels": [],
-    "url": "https://github.com/ruanyf/weekly/issues/14227"
-  },
-  {
-    "id": 14226,
-    "title": "【开源自荐】Corvus：自带 WAF 的自托管反向代理（类似 Nginx Proxy Manager 的 Web 面板）",
-    "content": "Corvus 是一个开源（Apache-2.0）的自托管反向代理，单个 Docker 容器即可运行。  \n它提供类似 Nginx Proxy Manager 的 Web 面板和免费的 Let's Encrypt 证书，同时默认开启攻击拦截（WAF），  \n并支持自动封禁 IP、限流、浏览器人机验证、实时流量监控，以及流量高峰时的排队等候室。可以导入现有的 NPM 配置。\n\n- 项目地址：https://github.com/corvus-gateway/corvus\n- 中文说明：https://github.com/corvus-gateway/corvus/blob/main/docs/readme/README_zh.md\n- 文档：https://corvusgateway.org/docs/\n\n（本人是项目维护者。）",
-    "created_at": "2026-12-03T14:44:14Z",
-    "labels": [],
-    "url": "https://github.com/ruanyf/weekly/issues/14226"
-  },
-  {
-    "id": 14225,
-    "title": "【自荐】Workspace：自托管的团队协作工具（任务、聊天、审批、文档）",
-    "content": "项目地址：https://github.com/hungga1711/workspace\n在线演示（免注册）：https://workspace.hungga1711.dev/live-demo\n\n一个开源（MIT）的自托管团队工作管理工具，一个公司部署一套，数据留在自己的服务器上。集成任务看板、频道聊天、会议纪要、请假与采购审批、考勤和多人协同文档，界面支持中文。\n\nDocker 部署，默认 3 个容器，空闲内存约 300MB，2 核 2G 服务器即可运行。所有功能不依赖 AI；可选接入公司自己的模型。\n\n仓库里有 27 篇架构决策记录（ADR），记录了项目如何从 Kafka + Keycloak + 9 个服务精简为单进程。",
-    "created_at": "2026-12-03T14:15:38Z",
-    "labels": [],
-    "url": "https://github.com/ruanyf/weekly/issues/14225"
-  },
-  {
-    "id": 14224,
-    "title": "【文章自荐】AI 说“到时提醒你”，怎么验证？用三分钟分清任务卡、对话消息和锁屏通知",
-    "content": "自荐《小豆实战蓝皮书》里的一篇[三分钟提醒实验](https://xiaodouji.com/remind.html)。\n\n让 AI 助手“三分钟后提醒我”，它回复“好的”，和手机三分钟后真的响了，是两回事。这个练习把结果分开记：有没有生成任务卡、到点后对话里有没有消息、锁屏上有没有通知。文中有小豆 15.7.0 的喝水任务卡和到点消息两张手机截图，可以对照操作。这次截图能证实的是应用内送达，不据此推断系统通知也送达了。\n\n[全书目录](https://xiaodouji.com/)可以免费阅读。这是我们整理的第三方中文指南，不是豆包官方文档。\n",
-    "created_at": "2026-12-03T14:10:02Z",
-    "labels": [],
-    "url": "https://github.com/ruanyf/weekly/issues/14224"
-  },
-  {
-    "id": 14223,
-    "title": "【网站自荐】闷声赚美金：追踪海外小团队真实收款的中文站",
-    "content": "网址：https://mszmj.com/\n\n平时爱看海外独立开发者做的各种小产品，不过中文网上聊这些的大多只讲故事，收入要么是截图要么靠猜，很难分清真假。所以自己写了个脚本，每天同步 TrustMRR 上直连 Stripe、RevenueCat 等支付后台公开收款的产品，顺手做成了这个站。\n\n现在一共收录了 1,574 个近 30 天有真实收款的海外小产品（其中 395 个是一人公司）。收入榜里默认去掉了大公司、融资项目、实物电商和异常大单，剩下 1,524 个普通人能参考的小团队，可以按赛道、团队规模、近 3 个月增速和是否在售来筛；另外把 TrustMRR 和 Flippa 上正在挂牌出售的 500 多个 SaaS 也汇总到了一起。我自己挑了 5 个路子完全不一样的，结合公开数据（App Store 评分、Tranco 排名、Wayback 存档、HN 讨论）写了完整拆解，其余的是每天自动更新的快照记录。凡是创始人自己说的都标了「自报」，我自己推断的标了「推测」，查不到的地方直接空着。\n\n全站免费，没登录墙也没广告，全量 CSV/JSON 数据表在 https://mszmj.com/data/ 可以直接下载，也支持 RSS（https://mszmj.com/feed.xml ）。\n\n<img width=\"1024\" height=\"720\" alt=\"mszmj-home\" src=\"https://github.com/user-attachments/assets/f1315eea-9db1-4369-b9e5-6cc68bc89fb1\" />",
-    "created_at": "2026-12-03T14:08:39Z",
-    "labels": [],
-    "url": "https://github.com/ruanyf/weekly/issues/14223"
-  },
-  {
-    "id": 14222,
-    "title": "【开源自荐】Multigravity：Google Antigravity 的开源原生移动伴侣，手机监控审批本地 AI Agent",
-    "content": "项目地址：https://github.com/GHSaiMo/antigravity-mobile\n官方网站：https://multigravity.app/\niOS App Store（免费）：https://apps.apple.com/app/id6835508934\n\nMultigravity（mgy）是一款 MIT 开源的移动伴侣工具，用于在手机上远程监控和操作电脑里运行的 Google Antigravity（AI 编程智能体）。\n\n平时在电脑上让 Agent 跑长时间的重构、测试或自动化脚本，离开工位去倒水、通勤或吃饭时，经常会卡在一条命令审批或追问上干等，于是自己写了这套工具。\n\n- **单文件本地网关 + 零知识加密中继**：桌面端运行单个 Go 网关 `mgy`（支持 macOS / Linux / Windows，可通过 Homebrew / WinGet 安装），局域网自动直连，外网走 P-256 ECDH + AES-GCM 端到端加密中继，中继不留存也不能解密内容，支持自建中继\n- **三端开源原生客户端**：提供 iOS（原生 SwiftUI，已上架 App Store）、Android（Kotlin/Compose）和 Web 控制台，支持行内代码 Diff、LaTeX 公式、表格、Mermaid 流程图阅读，以及高危命令一键批准/拒绝和结构化问答回复\n- **灵动岛与实时通知**：iOS 端支持原生 APNs 推送、桌面小组件、锁屏实时活动以及灵动岛展开直接点选允许/拒绝\n- **多 Agent 蜂群与配额看板**：支持查看 Swarm 蜂群协作拓扑与子代理进度，以及多账号 5 小时/每周配额切换和 Token 消耗热力图\n\n客户端内置离线演示模式，不需要先配置电脑也能打开体验完整界面。完全开源免费（MIT License），无广告无付费墙。\n\n![Multigravity 界面预览](https://raw.githubusercontent.com/GHSaiMo/antigravity-mobile/main/images/zh/hero.jpg)\n",
-    "created_at": "2026-12-03T13:56:01Z",
-    "labels": [],
-    "url": "https://github.com/ruanyf/weekly/issues/14222"
   }
 ]
