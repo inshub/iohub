@@ -1,108 +1,114 @@
 <template>
-  <div class="max-w-full mx-auto bg-background h-full">
+  <div class="io-home">
     <section class="io-content-section">
-      <main class="articles-main">
-        <!-- 骨架屏 - 初始加载时显示 -->
-        <div v-if="isInitialLoading" class="grid grid-cols-1 gap-3 sm:gap-4 md:grid-cols-2 md:gap-6 lg:grid-cols-3 lg:gap-8">
-          <div 
-            v-for="n in 6" 
-            :key="`skeleton-${n}`"
-            class="bg-card border rounded-xl overflow-hidden shadow-sm"
+      <header v-if="!searchQuery.trim()" class="io-hero">
+        <div class="io-hero-copy">
+          <p class="io-hero-kicker mono">GITHUB WEEKLY · 每 6 小时自动同步</p>
+          <h1>每周精选开源项目与工具</h1>
+          <p class="io-hero-dek">
+            聚合
+            <a href="https://github.com/ruanyf/weekly/issues" target="_blank" rel="noopener noreferrer">阮一峰《科技爱好者周刊》</a>
+            Issue 区的推荐与自荐，按分类整理，方便浏览与检索。
+          </p>
+        </div>
+        <dl class="io-hero-stats">
+          <div><dt>收录</dt><dd class="mono">{{ allCards.length }}</dd></div>
+          <div><dt>开源项目</dt><dd class="mono">{{ openSourceCount }}</dd></div>
+          <div><dt>最近更新</dt><dd class="mono">{{ lastUpdated }}</dd></div>
+        </dl>
+      </header>
+
+      <div class="articles-main">
+        <div class="io-cat-bar" role="tablist" aria-label="按分类筛选">
+          <button
+            v-for="tab in categoryTabs"
+            :key="tab.key"
+            type="button"
+            role="tab"
+            :aria-selected="activeCategory === tab.key"
+            :class="['io-cat-tab', { active: activeCategory === tab.key }]"
+            :style="tab.tint ? { '--tint': tab.tint } : undefined"
+            :disabled="tab.count === 0 && activeCategory !== tab.key"
+            @click="setCategory(tab.key)"
           >
-            <div class="w-full h-48 skeleton"></div>
-            <div class="p-6">
-              <div class="flex items-center justify-between mb-4">
-                <div class="h-4 w-1/4 skeleton"></div>
-                <div class="flex gap-2">
-                  <div class="h-4 w-12 skeleton"></div>
-                  <div class="h-4 w-12 skeleton"></div>
-                </div>
-              </div>
-              <div class="h-6 w-3/4 mb-2 skeleton"></div>
-              <div class="h-4 w-full mb-1 skeleton"></div>
-              <div class="h-4 w-full mb-1 skeleton"></div>
-              <div class="h-4 w-1/2 skeleton"></div>
-            </div>
-            <div class="px-6 pt-4 pb-6 border-t border-border/50">
-              <div class="h-8 w-24 skeleton"></div>
-            </div>
-          </div>
+            <span v-if="tab.tint" class="io-cat-dot" aria-hidden="true"></span>
+            {{ tab.name }}
+            <span class="io-cat-count mono">{{ tab.count }}</span>
+          </button>
         </div>
 
-        <!-- 错误状态 -->
-        <div v-else-if="hasError" class="text-center py-20">
-            <i data-lucide="alert-triangle" class="w-12 h-12 mx-auto text-destructive mb-4"></i>
-            <h3 class="text-lg font-semibold text-destructive">{{ errorMessage }}</h3>
-            <p class="text-muted-foreground mt-2">请检查网络连接后重试</p>
-            <button @click="retryLoad" class="mt-4 inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md shadow-sm text-white bg-primary hover:bg-primary/90 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary">
-              <i data-lucide="refresh-cw" class="w-4 h-4 mr-2"></i>
-              重试
-            </button>
-        </div>
-
-        <div v-else-if="filteredArticles.length === 0" class="io-empty-state io-home-empty">
-          <SearchX class="io-empty-icon" aria-hidden="true" />
+        <div v-if="filteredArticles.length === 0" class="io-empty-state io-home-empty">
+          <img :src="emptySearchArt" alt="" class="io-empty-art" width="240" height="180">
           <h2>没有找到匹配内容</h2>
-          <p>换一个关键词，或清空搜索查看全部精选内容。</p>
+          <p>换一个关键词或分类，或清空筛选查看全部精选内容。</p>
+          <button type="button" class="io-soft-button" @click="resetFilters">清空筛选</button>
         </div>
 
         <!-- 文章列表 -->
         <div v-else class="io-card-grid">
-          <article 
-            :class="['io-article-card', { 'has-photo': getFirstImage(article.content) }]"
-            :style="getCardStyle(article)"
-            v-for="article in visibleArticles" 
-            :key="article.id"
-            role="article"
-            :aria-labelledby="`article-title-${article.id}`"
+          <article
+            v-for="(card, index) in cards"
+            :key="card.article.id"
+            :class="['io-article-card', card.photo ? 'has-photo' : 'has-illustration']"
+            :style="{ '--tint': card.category.tint }"
+            :aria-labelledby="`article-title-${card.article.id}`"
           >
             <router-link
-              :to="{ name: 'article', params: { id: article.id }}"
+              :to="{ name: 'article', params: { id: card.article.id }}"
               class="io-card-cover"
-              :aria-label="`阅读 ${article.title}`"
+              tabindex="-1"
+              aria-hidden="true"
             >
-              <span v-if="hasWeeklyLabel(article)" class="io-access">weekly</span>
-              <span class="io-cover-dots" aria-hidden="true"></span>
+              <img
+                class="io-cover-img"
+                :src="card.photo || card.category.cover"
+                alt=""
+                :loading="index < 6 ? 'eager' : 'lazy'"
+                decoding="async"
+                @error="onCoverError(card, $event)"
+              >
               <span class="io-cover-cat">
                 <span class="io-cover-square" aria-hidden="true"></span>
-                {{ getArticleCategory(article) }}
+                {{ card.category.name }}
               </span>
-              <span class="io-cover-no mono">№ {{ getArticleNumber(article.id) }}</span>
-              <span class="io-cover-code mono">{{ getArticleCode(article) }}</span>
+              <span v-if="hasWeeklyLabel(card.article)" class="io-access">weekly</span>
             </router-link>
-            
+
             <div class="io-card-body">
-              <h3 :id="`article-title-${article.id}`">
-                <router-link 
-                  :to="{ name: 'article', params: { id: article.id }}"
-                >
-                  {{ article.title }}
+              <h3 :id="`article-title-${card.article.id}`" :title="card.article.title">
+                <router-link :to="{ name: 'article', params: { id: card.article.id }}">
+                  {{ card.title }}
                 </router-link>
               </h3>
-              <p class="io-card-dek">{{ getArticleExcerpt(article.content) }}</p>
+              <p class="io-card-dek">{{ card.excerpt }}</p>
             </div>
-            
+
             <div class="io-card-foot">
               <span class="io-foot-tags">
-                <span v-for="tag in getArticleTags(article)" :key="tag" class="io-tag-chip">
-                  {{ tag }}
-                </span>
+                <span v-for="tag in card.tags" :key="tag" class="io-tag-chip">{{ tag }}</span>
               </span>
-              <router-link 
-                :to="{ name: 'article', params: { id: article.id }}" 
-                class="io-foot-right"
-              >
-                <span class="mono">{{ formatShortDate(article.created_at) }} · {{ getReadingMinutes(article.content) }} 分钟</span>
+              <span class="io-foot-right mono">
+                № {{ card.number }} · {{ formatShortDate(card.article.created_at) }}
                 <ArrowRight class="io-foot-arrow" aria-hidden="true" />
-              </router-link>
+              </span>
             </div>
           </article>
         </div>
 
-        <div v-if="!isInitialLoading && !hasError && visibleArticles.length > 0" class="io-feed-complete mono">
-          已展示全部 {{ visibleArticles.length }} 篇内容
+        <div v-if="filteredArticles.length > 0" class="io-feed-more">
+          <button
+            v-if="remaining > 0"
+            type="button"
+            class="io-soft-button io-load-more"
+            @click="loadMore"
+          >
+            加载更多 <span class="mono">（还有 {{ remaining }} 篇）</span>
+          </button>
+          <div v-else class="io-feed-complete mono">
+            {{ feedSummary }}
+          </div>
         </div>
-      </main>
+      </div>
     </section>
 
     <button
@@ -113,264 +119,171 @@
       title="回到顶部"
       @click="scrollToTop"
     >
-      <ArrowRight class="io-back-top-icon" aria-hidden="true" />
+      <ArrowUp class="io-back-top-icon" aria-hidden="true" />
     </button>
   </div>
 </template>
 
 <script setup lang="ts">
-import { computed, inject, ref, onMounted, onBeforeUnmount, nextTick, type Ref } from 'vue'
-import { ArrowRight, SearchX } from 'lucide-vue-next'
-import articles from '../data/articles.json'
+import { computed, inject, ref, onMounted, onBeforeUnmount, reactive, watch, type Ref } from 'vue'
+import { useRoute, useRouter } from 'vue-router'
+import { ArrowRight, ArrowUp } from 'lucide-vue-next'
+import rawArticles from '../data/articles.json'
+import emptySearchArt from '../assets/brand/empty-search.webp'
+import {
+  type ArticleItem,
+  type CategoryMeta,
+  getArticleNumber,
+  getExcerpt,
+  getFirstImage,
+  getTags,
+  isWithdrawn,
+  parseArticle,
+} from '../utils/article'
 
-type ArticleItem = {
-  id: number
+type Card = {
+  article: ArticleItem
   title: string
-  content: string | null
-  created_at: string
-  labels: string[]
-  url: string
+  category: CategoryMeta
+  photo: string | null
+  excerpt: string
+  tags: string[]
+  number: string
 }
+
+const articles = (rawArticles as ArticleItem[]).filter(article => !isWithdrawn(article))
+
+// Pre-compute per-card display data once instead of re-parsing markdown on every render.
+const allCards: Card[] = articles.map(article => {
+  const { cleanTitle, category } = parseArticle(article)
+  return reactive({
+    article,
+    title: cleanTitle,
+    category,
+    photo: getFirstImage(article.content),
+    excerpt: getExcerpt(article.content),
+    tags: getTags(article),
+    number: getArticleNumber(article.id),
+  })
+})
 
 const fallbackSearchQuery = ref('')
 const searchQuery = inject<Ref<string>>('iohubSearchQuery', fallbackSearchQuery)
 
-// 加载状态管理
-const isInitialLoading = ref(true)
-const hasError = ref(false)
-const errorMessage = ref('')
 const showBackTop = ref(false)
 
-const filteredArticles = computed(() => {
-  if (!searchQuery.value) return articles
-  
-  const query = searchQuery.value.toLowerCase()
-  return articles.filter(article => {
-    const title = article.title || ''
-    const content = article.content || ''
-    return title.toLowerCase().includes(query) || content.toLowerCase().includes(query)
-  })
+const route = useRoute()
+const router = useRouter()
+
+/* ---------- Search + category filters (category lives in ?cat=) ---------- */
+
+const searchMatches = computed(() => {
+  const query = searchQuery.value.trim().toLowerCase()
+  if (!query) return allCards
+  return allCards.filter(card =>
+    card.article.title.toLowerCase().includes(query) ||
+    (card.article.content || '').toLowerCase().includes(query)
+  )
 })
 
-// 初始化数据加载
-const initializeData = async () => {
-  isInitialLoading.value = true
-  try {
-    await nextTick()
-  } catch (error) {
-    hasError.value = true
-    errorMessage.value = '数据加载失败'
-  } finally {
-    isInitialLoading.value = false
-  }
+const activeCategory = ref('all')
+
+// Home is kept alive; ignore the article route's query so the filter survives a round trip.
+watch(
+  () => route.query.cat,
+  cat => {
+    if (route.name !== 'home') return
+    activeCategory.value = typeof cat === 'string' && cat ? cat : 'all'
+  },
+  { immediate: true }
+)
+
+const setCategory = (key: string) => {
+  if (key === activeCategory.value) return
+  activeCategory.value = key
+  router.replace({ query: { ...route.query, cat: key === 'all' ? undefined : key } })
+  if (window.scrollY > 0) window.scrollTo({ top: 0 })
 }
 
-const visibleArticles = computed(() => filteredArticles.value)
+const resetFilters = () => {
+  searchQuery.value = ''
+  activeCategory.value = 'all'
+  router.replace({ query: {} })
+}
+
+const categoryTabs = computed(() => {
+  const counts = new Map<string, { meta: CategoryMeta; count: number }>()
+  for (const card of allCards) {
+    if (!counts.has(card.category.key)) counts.set(card.category.key, { meta: card.category, count: 0 })
+  }
+  for (const card of searchMatches.value) counts.get(card.category.key)!.count++
+  const tabs = Array.from(counts.values())
+    .sort((a, b) => b.count - a.count || a.meta.name.localeCompare(b.meta.name))
+    .map(({ meta, count }) => ({ key: meta.key, name: meta.name, tint: meta.tint, count }))
+  return [{ key: 'all', name: '全部', tint: '', count: searchMatches.value.length }, ...tabs]
+})
+
+const filteredArticles = computed(() =>
+  activeCategory.value === 'all'
+    ? searchMatches.value
+    : searchMatches.value.filter(card => card.category.key === activeCategory.value)
+)
+
+/* ---------- Pagination ---------- */
+
+const PAGE_SIZE = 24
+const visibleCount = ref(PAGE_SIZE)
+
+watch([searchQuery, activeCategory], () => {
+  visibleCount.value = PAGE_SIZE
+})
+
+const cards = computed(() => filteredArticles.value.slice(0, visibleCount.value))
+const remaining = computed(() => Math.max(0, filteredArticles.value.length - visibleCount.value))
+
+const loadMore = () => {
+  visibleCount.value += PAGE_SIZE
+}
+
+const feedSummary = computed(() => {
+  const tab = categoryTabs.value.find(t => t.key === activeCategory.value)
+  const scope = activeCategory.value === 'all' ? '全部' : tab?.name ?? ''
+  const query = searchQuery.value.trim()
+  return `${query ? `「${query}」· ` : ''}${scope} · 共 ${filteredArticles.value.length} 篇`
+})
 
 const scrollToTop = () => {
   window.scrollTo({ top: 0, behavior: 'smooth' })
 }
 
-// 重试加载函数
-const retryLoad = () => {
-  hasError.value = false
-  void initializeData()
+/** Broken external screenshots fall back to the category illustration. */
+const onCoverError = (card: Card, event: Event) => {
+  if (!card.photo) return
+  card.photo = null
+  ;(event.target as HTMLImageElement).src = card.category.cover
 }
 
-// 预加载关键图片
-const preloadCriticalImages = () => {
-  // 预加载前6张图片
-  visibleArticles.value.slice(0, 6).forEach(article => {
-    const imageUrl = getFirstImage(article.content)
-    if (imageUrl) {
-      const link = document.createElement('link')
-      link.rel = 'preload'
-      link.as = 'image'
-      link.href = imageUrl
-      document.head.appendChild(link)
-    }
-  })
-}
+const hasWeeklyLabel = (article: ArticleItem) =>
+  article.labels.some(label => label.toLowerCase() === 'weekly')
 
-const getFirstImage = (content: string | null) => {
-  try {
-    // 确保 content 存在且为字符串
-    if (!content || typeof content !== 'string') {
-      return null
-    }
+const openSourceCount = allCards.filter(card => card.category.key === 'open').length
 
-    // 提取图片 URL 的函数
-    const extractUrl = (pattern: RegExp, str: string): string | null => {
-      const matches = str.match(pattern)
-      return matches && matches[1] ? matches[1] : null
-    }
+const lastUpdated = (() => {
+  const latest = Math.max(...allCards.map(card => new Date(card.article.created_at).getTime()))
+  return Number.isFinite(latest) ? formatShortDate(new Date(latest).toISOString()) : '—'
+})()
 
-    // 验证 URL 是否有效
-    const isValidUrl = (url: string): boolean => {
-      return url.includes('assets/') || url.startsWith('http')
-    }
-
-    // 尝试匹配 Markdown 图片
-    const mdPattern = /!\[.*?\]\((.*?)\)/g
-    const mdMatches = content.match(mdPattern)
-    if (mdMatches) {
-      for (const match of mdMatches) {
-        const url = extractUrl(/!\[.*?\]\((.*?)\)/, match)
-        if (url && isValidUrl(url)) {
-          return url
-        }
-      }
-    }
-
-    // 尝试匹配 HTML 图片
-    const htmlPattern = /<img[^>]+src="([^">]+)"/g
-    const htmlMatches = content.match(htmlPattern)
-    if (htmlMatches) {
-      for (const match of htmlMatches) {
-        const url = extractUrl(/src="([^">]+)"/, match)
-        if (url && isValidUrl(url)) {
-          return url
-        }
-      }
-    }
-
-    return null
-  } catch (error) {
-    // 只在开发环境下打印详细错误信息
-    if (process.env.NODE_ENV === 'development') {
-      console.error('解析图片URL时出错:', error)
-    }
-    return null
-  }
-}
-
-const getArticleExcerpt = (content: string | null) => {
-  try {
-    if (!content) return ''
-    
-    const textContent = content
-      .replace(/!\[.*?\]\(.*?\)/g, '')  // 移除 Markdown 图片
-      .replace(/```[\s\S]*?```/g, '')   // 移除代码块
-      .replace(/\[.*?\]\(.*?\)/g, '')   // 移除链接
-      .replace(/#+ /g, '')              // 移除标题标记
-      .replace(/\*\*/g, '')             // 移除加粗标记
-      .trim()
-    
-    // 分段并过滤
-    const paragraphs = textContent
-      .split('\n')
-      .map(p => p.trim())
-      .filter(p => p.length > 0)        // 移除空行
-      .filter(p => !p.includes('---'))  // 移除分隔线
-      .filter(p => p.length > 30)       // 保留较长的段落
-    
-    if (paragraphs.length === 0) return ''
-    
-    // 查找包含关键词的段落
-    const keywords = ['介绍', '简介', '概述', '背景', '主要', '核心', '特点', '功能']
-    const importantParagraph = paragraphs.find(p => 
-      keywords.some(keyword => p.includes(keyword))
-    )
-    
-    const selectedParagraph = importantParagraph || paragraphs[0] || ''
-    
-    // 截取合适长度
-    return selectedParagraph.length > 120 
-      ? selectedParagraph.slice(0, 120) + '...'
-      : selectedParagraph
-      
-  } catch (error) {
-    console.error('提取文章摘要时出错:', error)
-    return ''
-  }
-}
-
-const categoryRules = [
-  { name: 'AI 工具', code: 'TOOLS', tint: '#cc785c', keywords: ['AI', 'Agent', '智能', '模型', 'Cursor', 'Claude', 'GPT'] },
-  { name: '开源项目', code: 'OPEN', tint: '#2f7d57', keywords: ['开源', 'GitHub', 'MIT', '源码', '自荐'] },
-  { name: '产品发布', code: 'LAUNCH', tint: '#e8a55a', keywords: ['发布', '上线', '版本', '工具', 'App', '网站'] },
-  { name: '工程实践', code: 'BUILD', tint: '#5db8a6', keywords: ['工程', '框架', '架构', '代码', '开发', '课程'] }
-]
-
-const getArticleCategoryMeta = (article: ArticleItem) => {
-  const text = `${article.title} ${article.content} ${article.labels.join(' ')}`
-  return categoryRules.find(rule => rule.keywords.some(keyword => text.includes(keyword))) || {
-    name: '技术观察',
-    code: 'INSIGHT',
-    tint: '#5f6f52'
-  }
-}
-
-const getArticleCategory = (article: ArticleItem) => getArticleCategoryMeta(article).name
-
-const getArticleCode = (article: ArticleItem) => getArticleCategoryMeta(article).code
-
-const getArticleNumber = (id: number) => String(id).slice(-3).padStart(3, '0')
-
-const getArticleTags = (article: ArticleItem) => {
-  const tags = new Set<string>()
-  article.labels.slice(0, 2).forEach(label => tags.add(label))
-  const text = `${article.title} ${article.content}`
-  const candidates = ['AI', 'Agent', '开源', 'macOS', 'Vue', 'React', 'Python', 'Claude', 'GPT', '工具', '课程', 'PWA']
-  candidates.forEach(tag => {
-    if (tags.size < 2 && text.toLowerCase().includes(tag.toLowerCase())) {
-      tags.add(tag)
-    }
-  })
-  if (tags.size === 0) tags.add(getArticleCategory(article))
-  return Array.from(tags).slice(0, 2)
-}
-
-const hasWeeklyLabel = (article: ArticleItem) => {
-  return article.labels.some(label => label.toLowerCase() === 'weekly')
-}
-
-const getReadingMinutes = (content: string | null) => {
-  const text = (content || '')
-    .replace(/!\[.*?\]\(.*?\)/g, '')
-    .replace(/<[^>]+>/g, '')
-    .replace(/\s+/g, '')
-  return Math.max(3, Math.ceil(text.length / 500))
-}
-
-const formatShortDate = (dateStr: string) => {
+function formatShortDate(dateStr: string) {
   const date = new Date(dateStr)
   return `${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`
 }
 
-const cssUrl = (url: string) => `url("${url.replace(/\\/g, '\\\\').replace(/"/g, '\\"')}")`
-
-const getCardStyle = (article: ArticleItem) => {
-  const imageUrl = getFirstImage(article.content)
-  const meta = getArticleCategoryMeta(article)
-  const style: Record<string, string> = {
-    '--tint': meta.tint
-  }
-
-  if (imageUrl) {
-    style['--cover-img'] = cssUrl(imageUrl)
-  }
-
-  return style
-}
-
 const handleWindowScroll = () => {
-  const scrollTop = window.pageYOffset || document.documentElement.scrollTop
-  showBackTop.value = scrollTop > 520
+  showBackTop.value = (window.pageYOffset || document.documentElement.scrollTop) > 520
 }
 
-// 组件挂载时设置事件监听和恢复状态
-onMounted(async () => {
-  await nextTick()
-  
+onMounted(() => {
   window.addEventListener('scroll', handleWindowScroll, { passive: true })
-  
-  // 先初始化数据加载
-  await initializeData()
-  
-  // 预加载关键图片
-  await nextTick()
-  preloadCriticalImages()
 })
 
 onBeforeUnmount(() => {

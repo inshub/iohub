@@ -18,17 +18,11 @@ const router = createRouter({
     }
   ],
   scrollBehavior(to, from, savedPosition) {
-    // 当从文章页面导航到首页时，阻止默认滚动行为
-    if (from.name === 'article' && to.name === 'home') {
-      return false
-    }
-    
-    // 其他情况使用默认行为
-    if (savedPosition) {
-      return savedPosition
-    } else {
-      return { top: 0 }
-    }
+    // Back/forward: restore where the reader was (Home is kept alive, so its list is still rendered).
+    if (savedPosition) return savedPosition
+    // Filtering on the home page only rewrites the query string — keep the current position.
+    if (to.name === 'home' && from.name === 'home') return false
+    return { top: 0 }
   }
 })
 
