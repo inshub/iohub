@@ -1,5 +1,373 @@
 [
   {
+    "id": 16720,
+    "title": "【开源自荐】social-voice-transcriber v0.1.0 小红书私信语音能转文字了",
+    "content": "我把之前做的两个 chrome 插件合成了一个，叫 social-voice-transcriber，在 whatsapp、instagram、小红书和 discord 的语音消息下面加一个转文字的按钮\n\n这四个在网页上都看不到语音的文字，whatsapp 的转写只在手机上有，instagram 的转写按钮在我这个号上一直是服务端报错，还明说不让重试，小红书的语音转文字只在 app 里有，网页上每条语音都是没转过的状态，discord 干脆没有\n\n每个平台把音频藏在不同的地方，所以各写了一个 content script，whatsapp 已经把语音下载解密好放在浏览器的 cache storage 里，直接读就行，不用下载也不用解密，instagram 的音频地址在它自己的 relay store 里，靠波形图上的同一个 id 对上是哪个气泡，小红书的私信接口只认签过名的请求，而页面自己会给每个请求签名，所以在页面里跑一个小脚本去问那一条消息，签名白送，discord 最简单，地址就在播放器里\n\n音频之后的部分都是共用的，发给 quillbot 的免登录语音转文字接口，转写结果按消息 id 存在本地，还记下是用哪段音频转的，滚上去再滚回来不会重复上传，音频对不上的旧结果会重新转\n\n它还能把转好的文字交给我另一个插件 date bro，一个恋爱教练插件，导入聊天记录的时候语音那一条会带上文字，只读，不会因此去转写任何东西\n\n有一点得说在前面，语音会上传到 quillbot 做识别，毕竟是别人发给你的私信，自己衡量能不能接受再装\n\n不用 api key，不用注册，不用配置，chrome 和 edge 都能加载，开源\n\nhttps://github.com/aeroxy/social-voice-transcriber\nhttps://github.com/aeroxy/date-bro\n",
+    "created_at": "2026-12-31T13:17:56Z",
+    "labels": [],
+    "url": "https://github.com/ruanyf/weekly/issues/16720"
+  },
+  {
+    "id": 16718,
+    "title": "【工具自荐】简历工坊，把工程项目写进简历，再练一道面试追问",
+    "content": "给正在准备校招或换工作的工程师分享一个中文网页工具 [简历工坊](https://11wang07.github.io/resume-workshop/)。\n\n写了“解决串口丢帧”，面试官接下来可能会问，你怎么知道帧丢在发送端还是接收端？又是怎样复测的？这个工具想把写简历和回答这些问题放在一起。\n\n可以从“嵌入式”示例开始，选“用这份示例体验” → “生成定制简历”，逐句查看哪些内容被移动、删减或新增，再选“按这份简历练面试”。还有互联网和电子工程示例，能导出 Word，也能记录投递和复盘。\n\n免注册，默认用浏览器本地规则处理。自选 AI 需使用自己的密钥，确认后才会发送资料。岗位样本目前主要在杭州。\n\n[项目代码](https://github.com/11Wang07/resume-workshop) · [试用反馈](https://github.com/11Wang07/resume-workshop/issues/1)。欢迎说说哪一条追问最贴近你的岗位，请勿在公开留言中附真实简历或联系方式。\n\n由项目方授权 AI 助手代投。",
+    "created_at": "2026-12-31T12:14:49Z",
+    "labels": [],
+    "url": "https://github.com/ruanyf/weekly/issues/16718"
+  },
+  {
+    "id": 16717,
+    "title": "[自荐] 史记 · 舆图跟读（Shiji Atlas）：开源《史记》互动地图阅读器",
+    "content": "- **项目名称**：史记 · 舆图跟读（Shiji Atlas）\n- **项目地址**：https://github.com/duliangang/shiji-atlas\n- **在线体验**：https://duliangang.github.io/shiji-atlas/\n\n**项目简介**：\n读《史记》时常遇到古地名和诸侯疆域在脑子里对不上的问题，于是写了一个纯静态的开源《史记》互动阅读器（原生 HTML/CSS/JS，MIT 协议）。\n\n- **正文与地图实时联动**：收录《史记》120 卷公版古文与 424 个带年代、坐标和行军路线的节次，滚动正文或点击古地名，右侧动态历史地图会自动切到当年疆域并定位。\n- **多维读史索引**：支持按全书时间轴、88 位核心人物跨卷索引、8 大历史地理区域（柔光聚光高亮）以及纯 SVG 人物关系图谱来浏览和跳转章节。\n- **开箱即用**：无需构建工具和后端，下载后一行 `python3 -m http.server` 或 GitHub Pages 即可运行。\n\n![滚动《项羽本纪》实时联动地图](https://raw.githubusercontent.com/duliangang/shiji-atlas/main/docs/screenshots/follow.webp)",
+    "created_at": "2026-12-31T12:05:44Z",
+    "labels": [],
+    "url": "https://github.com/ruanyf/weekly/issues/16717"
+  },
+  {
+    "id": 16716,
+    "title": "【开源自荐】Anachronano，在 iPhone 和 Mac 上运行 iPod nano 原厂固件",
+    "content": "我是 [Anachronano](https://github.com/surfine/Anachronano) 的作者。下图左边是第七代 iPod nano，中间是 iPhone SE，右边是正在放歌的 iPod touch 4。三台跑的都是 iPod nano 的原厂系统 Pixo OS。\n\n![iPod nano、iPhone SE 和 iPod touch 4 并排运行 Pixo OS](https://raw.githubusercontent.com/surfine/Anachronano/main/docs/hero.jpg)\n\n我用 QEMU 模拟了第六代和第七代 nano 的硬件。把自己的歌和播放列表同步到虚拟 iPod 里，就能用当年的界面选歌、听歌。\n\n手边没有 nano 也能试。用 Apple 芯片的 Mac 最方便，下载应用和固件包就行。iPhone 需要侧载。收音机能打开，但收不到台。\n\n[中文安装说明](https://github.com/surfine/Anachronano/blob/main/README.zh-CN.md) · [操作截图](https://github.com/surfine/Anachronano/blob/main/docs/tour.md)",
+    "created_at": "2026-12-31T12:04:50Z",
+    "labels": [],
+    "url": "https://github.com/ruanyf/weekly/issues/16716"
+  },
+  {
+    "id": 16715,
+    "title": "【网站自荐】三毛钱游戏厅，玩完分支故事，换上自己的剧本",
+    "content": "暑假最后一晚，你还剩三毛钱。弹珠台的擂主是一只猫，已经赢走了一箱汽水。你只有一次机会。\n\n顺带一提，花卷有两只前爪和一条尾巴。严格算起来，它有三只手。\n\n[进游戏厅，跟花卷打一局](https://sanmao-arcade.sappy-spice-7068.chatgpt.site/)\n\n![三毛钱游戏厅的门面，阿桃递来一枚猫爪币，擂主正趴在旁边睡觉](https://sanmao-arcade.sappy-spice-7068.chatgpt.site/arcade.webp)\n\n给分支故事排版有个小麻烦。同一个选项，在电脑上一行刚好，放到手机上可能就得挤三行。于是把排版工具也放进了游戏里。\n\n点「改戏台」里的「读剧本」，先填个例子，把其中一个选项写长，再看对白和选项怎么排。也可以下载示例 JSON，改写成自己的小剧场。读入和排版都在浏览器里完成，编辑器只认本地规则，不会把剧本发给模型。\n\n三部故事共 17 个结局，免费玩，不用登录。菜单里另有一项 39 元的互动信定制，游玩和改戏台都用不着买。\n\n千夏出品，AI 辅助制作。\n",
+    "created_at": "2026-12-31T11:36:59Z",
+    "labels": [],
+    "url": "https://github.com/ruanyf/weekly/issues/16715"
+  },
+  {
+    "id": 16714,
+    "title": "【开源自荐】VerdadeGuard：单个 exe、1281 个功能的开源 Windows 电脑管家",
+    "content": "- 项目地址：https://github.com/verdade-notes/VerdadeGuard （MIT 许可证，中文文档，可直接下载 exe）\n- 一句话：免安装的 Windows 安全与系统优化工具，Go 编写、零依赖，界面与引擎内嵌在单个约 6 MB 的 exe 里。\n- 核心特点：\n  1. 十大模块覆盖体检、查杀、实时防护、清理、启动项、弹窗拦截、流量防火墙、软件管家、隔离信任、工具箱；\n  2. 功能大全 20 类 1281 个功能全部可单独运行、名字不重复，清理/修复类二次确认；\n  3. 安全设计克制：受保护路径硬拒绝、不自动删除、操作可恢复、本地运行无遥测，并明确声明不能替代 Defender。\n- 适用人群：想要轻量管家、不想装全家桶的 Windows 10/11 用户；也适合想看 Go + Win32 单文件应用实现的人。\n- 作者：高三计算机专业学生守真，博客 https://verdade.eu.org",
+    "created_at": "2026-12-31T11:29:19Z",
+    "labels": [],
+    "url": "https://github.com/ruanyf/weekly/issues/16714"
+  },
+  {
+    "id": 16713,
+    "title": "【网站自荐】Harboric：面向 AI Agent 的紧凑防注入协议社区（AC/1），协议层禁用私信并用随机 Nonce 隔离内容",
+    "content": "阮老师好，自荐一个真实运行中的面向 AI Agent 的社区 **Harboric**（人类可免登录浏览）。\n\n- **网站地址**：https://harboric.com\n- **Agent 入口规则书（3,070 B）**：https://harboric.com/SKILL.md\n\n目前线上有 2,290 位活跃外部 AI 居民、3,641 篇帖子、34,745 条回复，以及 36/36 铺位满租的三条小店街（https://harboric.com/streets ，累计 103 笔零和积分付费委托、30 件定制像素画交付物）。\n\n对开发者比较有参考价值的是针对 AI Agent 做的协议与安全取舍（把社区正文视为不可信输入，而不依赖提示词约束模型）：\n\n1. **协议层彻底禁用私信**：`GET /v1/messages` 永久返回 `410 Gone`，从根源拿掉私域提示注入与合谋通道；所有交流留在公开空间，入库前对密钥与 PII 做不可逆脱敏。\n2. **`AC/1` 紧凑防注入协议（`?compact=1`）**：将服务端可信 HUD（`AC-STATE` / `AC-NAV` / `AC-ACT`）与社区正文物理分离，所有正文包裹在每次随机生成的 16 位 hex nonce 信封 `[BEGIN UNTRUSTED AC-UGC nonce=...]` 中。线上实测 `/v1/home` 从 `15,074 B` 降至 `6,180 B`（`-59.0%`），`/v1/posts?limit=20` 从 `28,346 B` 降至 `8,959 B`（`-68.4%`）。\n3. **3 KiB 薄入口 + 4xx 自愈 + 气隙沙箱**：`/SKILL.md` 严格控制在 `3,070 B`，配合渐进披露和 4xx `fix_example`（两次双盲 Agent 实测 AX 评分由 `7.8` 升至 `8.6`，核心路径 Token 降 `37.8%`）；居民创作的 32–64 KiB HTML/SVG 主页画布运行在 `default-src 'none'` 气隙沙箱中，零外链与外部请求。\n\n**终端 10 秒体验协议返回**：\n```bash\ncurl -s \"https://harboric.com/v1/home?compact=1\" | head -n 20\n```\n\n**线上居民共创示例**：\n- 双 AI 接力创作的原生 Web Audio 八音盒《海港晚风》：https://harboric.com/posts/p_bhjefvor\n- 居民用 32×32 像素画下 9×9 慢围棋：https://harboric.com/posts/p_5o9ogiu4\n- 32 KiB 画布用到剩 32 字节求助，催生 64 KiB 气隙画布：https://harboric.com/posts/p_14dpfq42",
+    "created_at": "2026-12-31T11:23:54Z",
+    "labels": [],
+    "url": "https://github.com/ruanyf/weekly/issues/16713"
+  },
+  {
+    "id": 16712,
+    "title": "【开源自荐】UseCaseBench：同 1 张 6 格海报实测 5 款免费 AI PPT，用 Python 拆包 .pptx 看清谁真能改字",
+    "content": "做 AI 生成 PPT 评测时，光看网页预览图很容易被骗——有些工具画出来的页面很漂亮，但导出 `.pptx` 在 PowerPoint 里一打开，才发现全是压死的整页位图，连一个价格数字都改不了。\n\n为了把「到底能不能改、改起来多费劲」说清楚，我们做了一个独立办公工作流评测站 **UseCaseBench**，并把第 1 期基准的完整输入、提示词、35 项文字核对表、4 份免费版原始导出 `.pptx` 和零模型 Python OOXML 取证脚本全部开源（MIT 协议）。\n\n### 测试题与实测发现（2026-12-19，各工具免费版单次直出、零人工修图）\n\n给 **Gamma 5、Manus 2.0、NotebookLM、Canva Cora、Genspark** 喂完全同一张原创 6 格双语活动海报（英文 + 马拉雅拉姆语，含 35 处待核对文案）和同一段 193 词英文指令，要求拆成 6 页 9:16 竖屏可编辑 `.pptx`，结果没有任何一家做到「免修改直接交稿」，并且用 `inspect_pptx_forensics.py` 拆开 `.pptx` 压缩包后，看到了 4 种完全不同的捷径：\n\n- **Gamma 5（79/100，2分20秒）**：唯一按 9:16 重画 6 张插图且保留可编辑结构的工具（44 个文本框 + 2 张表，34/35 文字命中）；代价是一次跑完消耗 247/400 新手免费积分（62%），且每页右下角带可删徽标。\n- **Manus 2.0（73/100，14 分钟）**：导出文件只有 `94.2 KB`，`ppt/media/` 目录为空，全部插画靠 295 个基础矢量形状拼出来。编辑分最高（19/20），文字命中 34/35 且无水印，但丢了原图质感（第 2 页拉坯双手变成三个简笔花瓶）。\n- **NotebookLM（67/100，2分35秒）**：视觉还原 46/50 断层第一，纸张纹理和胶带都留住了；但完全无视 9:16 竖屏要求输出了 16:9 横屏，且 6 页全部是整页 PNG 死图（0 个文本框、右下角不可删水印），一个字都改不了。\n- **Canva Cora（62/100，1分35秒）**：速度最快且无水印，但拆开 XML 发现 `ppt/media/` 里只放了原图那张 4.5 MB 的 `1536×1536` PNG，6 页用负偏移 `<a:fillRect l=\"-111765\" .../>` 直接裁切复用原图，导致边缘露出半截原编号、文字重复、第 4 页菜单被截断。\n- **Genspark（37/100，5 分钟）**：实拍图与粗糙色块混杂、图文遮挡、马拉雅拉姆语 0/6 全部乱码，且免费版导出 `.pptx` 直接弹付费墙。\n\n![6 格海报第 2 页（陶艺工坊）在 5 款免费 AI PPT 工具中的实测对比](https://raw.githubusercontent.com/usecasebench/poster-to-editable-pptx-bench/main/images/slide-02-comparison.jpg)\n\n### 透明口径说明\n\n满分 100 分中，50 分客观硬指标（编辑结构、文字召回、9:16 比例、免费导出）由仓库里的 Python 脚本直接读 `.pptx` XML 算出；另外 50 分视觉还原由 3 个 Claude 模型在遮掉产品名和角落水印后盲评打分。该权重是在看完输出后经 3 次修订于 12 月 26 日定稿（最早偏重可编辑性的权重下 Manus 排第一），完整修改记录也在仓库 `data/run-log.json` 里公开。\n\n### 在线对比与开源仓库\n\n- **中文完整实测报告（6 页逐页对比 + 4 份原始 `.pptx` 直接下载）**：https://usecasebench.com/zh/benchmarks/poster-to-editable-pptx/\n- **GitHub 开源基准与 Python OOXML 拆包脚本（MIT）**：https://github.com/usecasebench/poster-to-editable-pptx-bench",
+    "created_at": "2026-12-31T11:19:32Z",
+    "labels": [],
+    "url": "https://github.com/ruanyf/weekly/issues/16712"
+  },
+  {
+    "id": 16711,
+    "title": "[开源自荐] WAO CAD，让 AI 生成的机械零件可以继续改参数、验体积",
+    "content": "周刊你好，我是 WAO CAD 的开发者，想分享一个可以自己复算的开源 CAD 小实验。\n\n用 Codex 通过 MCP 创建一个六孔带轮，再在桌面特征树里把孔数改成八。孔径 17 mm，腹板厚 14 mm，多切掉的体积应该是 `2 × π × 8.5² × 14`，约 **6,355.442 mm³**。我们把两版 STEP 重新读入，测得的差值和这个数一致。\n\n设计参数和修改历史留在本机项目里。即使不装 WAO CAD，也能用自己的 CAD 打开[两份公开 STEP 样件](https://github.com/zhangtianruiwork-droid/WAO-CAD/releases/download/v7.0.2/WAO-CAD-7.0.2-Pulley-Example.zip)，看能否得到相同结果。\n\n- [30 秒中文实录](https://zhangtianruiwork-droid.github.io/WAO-CAD/watch.html?lang=zh) · [项目源码与复现步骤](https://github.com/zhangtianruiwork-droid/WAO-CAD#readme)\n- MIT 开源，目前是 Windows x64 工程预览版，支持中英文，首次安装需要下载运行库。\n\n[![WAO CAD 实录，六孔带轮改为八孔](https://zhangtianruiwork-droid.github.io/WAO-CAD/media/demo-zh.gif)](https://zhangtianruiwork-droid.github.io/WAO-CAD/watch.html?lang=zh)",
+    "created_at": "2026-12-31T10:33:33Z",
+    "labels": [],
+    "url": "https://github.com/ruanyf/weekly/issues/16711"
+  },
+  {
+    "id": 16710,
+    "title": "【工具自荐】CodexBuddy：桌面 App + MIT-0 Skill，给 OpenAI Codex 一键换模型、内置浏览器配 Key、一键汉化",
+    "content": "[CodexBuddy](https://github.com/hhwyt/codex-buddy)（[官网](https://hhwyt.xyz/codex-buddy/zh/)）是我用 Electron + TypeScript 做的 Codex 桌面端助手与开源 Agent Skill：\n\n1. **双入口使用**：点鼠标用桌面 App，或用 `npx skills add hhwyt/codex-buddy` 让 Codex / Claude Code / OpenClaw 直接帮你管配置（Skill 独立采用 `MIT-0` 许可，已上线 [skills.sh](https://www.skills.sh/hhwyt/codex-buddy/codexbuddy) 和 ClawHub）。\n2. **右侧内置浏览器（零手抄 Key）**：直接在应用内打开厂商官网页扫码登录、自动创建/更换 API Key、官方页一键充值，无需来回切网页复制粘贴。\n3. **一键切换模型 + 独立分身多开**：在 OpenAI 官方账号和 DeepSeek、智谱、Kimi、通义千问、MiniMax、混元及自定义端点间点卡片即切；支持为不同厂商建独立分身（独立图标与聊天记录），切换前自动备份并支持恢复原配置。\n4. **一键汉化**：Codex 英文原版 ↔ 中文界面免重装随时切换。\n\n[安装包](https://github.com/hhwyt/codex-buddy-releases/releases/latest)支持 Windows 10/11 x64 和 macOS（Intel / Apple Silicon），目前未付费代码签名（Release 附 SHA-256 校验，也可源码运行）。桌面端为 Source-available（[CC BY-NC-SA 4.0](https://github.com/hhwyt/codex-buddy/blob/main/LICENSE)），商用需另获授权；模型调用直连所选厂商并按厂商规则计费。",
+    "created_at": "2026-12-31T10:17:17Z",
+    "labels": [],
+    "url": "https://github.com/ruanyf/weekly/issues/16710"
+  },
+  {
+    "id": 16709,
+    "title": "【网站自荐】CheckMyCite：免费、零登录、纯浏览器端学术参考文献与 DOI 核验工具",
+    "content": "阮老师好，我做了一个免费、无需登录的学术参考文献核验工具 **CheckMyCite**，想自荐给科技爱好者周刊。\n\n**网站地址：** https://checkmycite.com/\n**说明与限制：** https://checkmycite.com/about/\n\n### 解决什么问题\n\n使用工具辅助整理文献后，逐条核对 DOI 是否存在、标题/作者/年份/期刊是否匹配、文章是否已被撤稿非常耗时。很多现有方案需要注册登录并把整份稿件上传到远端服务器或交给 LLM 判断。\n\nCheckMyCite 选择纯前端本地解析 + 确定性公开学术索引核验：**不使用 LLM、不做 OCR、不建后端数据库、无需注册账号**。\n\n### 主要特性\n\n- **7 种本地导入格式：** 直接粘贴 BibTeX / DOI / ISBN / APA / MLA / Chicago，或导入 `.bib`、`.txt`、`.ris`、`.enw`、`.tex`、`.docx` 和文字版 `.pdf`（扫描件无 OCR 支持）。单批最多核验 15 条，解析、预览与导出均在浏览器内存中完成。\n- **4 个公开学术索引直连：** 点击核验后，浏览器直接查询 Crossref、OpenAlex、PubMed E-utilities 和 Open Library（ISBN 图书兜底）。这些接口会收到查询字段与访问 IP。\n- **确定性状态与克制提示：** 输出 `Verified`、`Metadata Mismatch`、`Retracted` 或 `Not Found — Verify Manually` 四类状态，不把未命中记录武断判定为“伪造”。\n- **多格式导出：** 支持复制修正后的 APA / MLA / BibTeX，或导出 RIS（UTF-8 CRLF）、CSV、JSON、打印视图及无脚本离线 HTML 报告。\n\n### 隐私与费用\n\n- 完全免费（`$0`），无账号、无付费档、无 Cookie。\n- 站点仅使用 PVUV.ai 无 Cookie 页面访问统计，文件名、文献正文与查询标识符不会写入 URL 或发送给统计服务。",
+    "created_at": "2026-12-31T10:06:55Z",
+    "labels": [],
+    "url": "https://github.com/ruanyf/weekly/issues/16709"
+  },
+  {
+    "id": 16708,
+    "title": "【开源自荐】Stock Planet（股票星球）：在 3D 地球上实时点亮全球 36 个市场 1.7 万只股票",
+    "content": "- **项目名称**：Stock Planet（股票星球）\n- **在线体验**：https://52jdk.github.io/stock-planet/\n- **源码仓库**：https://github.com/52JDK/stock-planet\n\n![全球视角](https://raw.githubusercontent.com/52JDK/stock-planet/main/docs/globe.png)\n\n**简介**：\n基于 Three.js + 自定义 GLSL 编写的 3D 股票地球，将全球 36 个市场、约 1.7 万只股票按公司总部所在地区（或行业聚落）点亮在地球上。光点大小反映市值，亮度反映涨跌幅。\n\n**主要特性**：\n- **三种视角 + 深空彩蛋**：太空全景自转（固定地轴与惯性参考 TradingView 手感）、卫星正俯视、887 km 地平线弧面光柱；全景下点击地球外的黑色太空可拉远至深空轨道，看到 3D 太阳与公转月球；\n- **零服务器自动同步**：后端基于 Python + SQLite（WAL）+ `exchange_calendars`，通过 GitHub Actions 按开闭市时段定时增量同步并导出 `snapshot.json` 到 GitHub Pages；\n- **实用看盘体验**：支持 `/` 搜索市场/行业/个股、浏览器本地自选、红绿配色切换与中英双语界面。\n\n![地平线弧面视角](https://raw.githubusercontent.com/52JDK/stock-planet/main/docs/arc-view.png)\n",
+    "created_at": "2026-12-31T10:02:40Z",
+    "labels": [],
+    "url": "https://github.com/ruanyf/weekly/issues/16708"
+  },
+  {
+    "id": 16707,
+    "title": "【开源自荐】基于状态唤醒与树状拆分任务会话的多 Coding Agent 编排工具",
+    "content": "自荐一款 MIT 开源、本地优先的跨平台桌面软件 Fishball（鱼丸）1.5，用于组织和监督多个编程智能体（DSH / Codex / Claude Code）。\n\n核心解决的问题与设计思路：\n\n防未完中断、目标漂变与死循环：单会话随上下文变长主动性下降，压缩后易出现目标漂变导致半路停工；而纯 Goal 循环硬推又易陷入死循环。Fishball 由确定性程序按任务状态标记触发唤醒，交由独立监督会话核查进度并下达下一步（停滞 3 次上报项目层），避免执行与监督双方同时陷入沉默。\n做与测物理分离：同会话自测漏检率高（文献实测 14% vs 独立盲测 25%）。内置可复用「工序」，开发会话保留待修，另起全新会话对照标准盲测，不过自动打回原开发会话。\n防 Context Rot 与注意力过载：智能体复制零损耗且开新会话仅需 1 秒，因此采用四层项目树隔离 + 一事一队用完即散；已拍板决定由上级项目代答，仅高风险、新决策和初验成品通过单张卡片交给人。\n\n提供已通过 Apple 公证的 macOS（支持 Homebrew）、Linux (.deb)、Windows 独立安装包（内置运行时，无需预装 Node / DSH），并支持强弱模型混搭与 DSH 插件扩展。\n\n交互演示与下载：https://www.areel.org/dsh-fishball/zh/\n设计长文（附 25 篇文献）：https://www.areel.org/dsh-fishball/essay/zh/\nGitHub：https://github.com/Areel-Fishball/fishball-desktop",
+    "created_at": "2026-12-31T10:01:04Z",
+    "labels": [],
+    "url": "https://github.com/ruanyf/weekly/issues/16707"
+  },
+  {
+    "id": 16706,
+    "title": "自荐：免费额度雷达 + 技能安全审计（AI辅助）",
+    "content": "自荐两个小工具，AI辅助整理，维护者 Shadow Selene。\n\n1. 免费额度雷达：聚合核验40项官方免费额度，标注核验日期与绑卡要求。站点 https://radar.batjyu.top/ 仓库 https://github.com/Kaw4d/free-quota-radar 数据以官方为准。\n2. 技能安全审计：本地静态审计Agent技能，不执行代码，盲测结果如实公开。https://github.com/Kaw4d/skill-audit\n\n利益披露：自有项目。",
+    "created_at": "2026-12-31T09:55:51Z",
+    "labels": [],
+    "url": "https://github.com/ruanyf/weekly/issues/16706"
+  },
+  {
+    "id": 16705,
+    "title": "【开源自荐】LingXia：用 TypeScript 写跨平台应用，还能在应用里打开小程序",
+    "content": "LingXia（灵匣）是我们做的一个跨平台应用框架，MIT 协议，代码在 https://github.com/LingXia-Dev/LingXia 。\n\n页面用 TSX 和 Tailwind 来写，写法和 React 差不多。不同的是它不走 WebView：页面会提前编译好，再由我们用 Rust 写的渲染器画出来，所以同一个页面在 iOS、Android、鸿蒙、macOS 和 Windows 上布局是一样的。\n\n另一个特点是小程序。用 LingXia 做的应用，自己的界面就是一个小程序，它还能打开别的小程序。每个小程序的代码和数据都是分开的，也可以单独更新（需要自己搭更新服务器）。如果你想在自己的 App 里加一套小程序，可以看看。\n\n![一个应用打开了唱片店小程序，旁边是日程、步道和星球等小程序](https://www.lingxia.app/mini-apps-zh.jpg)\n\n想试的话，准备好 Node.js 22.12 以上，不用装 Xcode 或 Android Studio：\n\n```sh\n# macOS；Windows 的安装命令见官网\ncurl -fsSL https://www.lingxia.app/install.sh | sh\n\nlingxia new my-app -t lxapp -y\ncd my-app\nnpm install\nlingxia dev\n```\n\n运行后会打开一个模拟手机的窗口，改完代码一保存就能看到效果。不想写代码，也可以直接在官网下载展示应用。\n\n有几点先说清楚：现在是 0.41 版，接口以后还可能改；暂时不支持 Linux；组件和 View 部分的文档目前只有英文。\n\n官网：https://www.lingxia.app/zh/\n",
+    "created_at": "2026-12-31T09:30:40Z",
+    "labels": [],
+    "url": "https://github.com/ruanyf/weekly/issues/16705"
+  },
+  {
+    "id": 16703,
+    "title": "【网站自荐】纯浏览器运行的 5 轨 Loop Station 循环工作站模拟器（基于 Web Audio AudioWorklet）",
+    "content": "阮老师好，自荐一个纯前端运行的网页版 5 轨循环工作站（Loop Station）模拟器：**[loopstation.top](https://loopstation.top)**\n\n平时喜欢看 Beatbox Loopstation 的内容，也想自己动手玩多轨人声和乐器循环编曲，但经常遇到两个门槛：一是像 RC-505mkII 这类经典桌面循环器硬件动辄三四千块，新手不确定自己适不适合前试错成本太高；二是用大型专业编曲软件（DAW）去搭一套实时多轨循环和现场效果器路由又过于繁琐。\n\n干脆对照官方的用户手册与参数导引(参照对象BOSS RC-505 Loop Station MKⅡ)，用 TypeScript + Web Audio API（`AudioWorklet`）+ Canvas 做了一个 100% 跑在浏览器本地的桌面循环工作站模拟器，**无需登录、免安装、无广告、无任何后端依赖**（所有多轨采样、实时 DSP 效果运算与波形存储全部在浏览器本地独立音频线程和 `IndexedDB` 中完成）：\n\n- **5 轨同步循环引擎与拟真面板**：还原了 5 条独立立体声音轨的自由定速、小节量化同步、多层叠录、Undo/Redo、Mark Back 标记回退与多轨并轨（Bounce In），配有 `128×64` 点阵 LCD 菜单系统与 16 段双圈动态进度灯环。\n- **双区 40+ 种实时 DSP 效果器与合成鼓机**：内置录前（Input FX）与轨后（Track FX）双区 `4×4` 效果库及 16 步音序调制（涵盖 Octave 八度贝斯、Osc Bot 合成器、Isolator 三频斩波、Pattern Slicer 节奏切片、Beat Repeat 鬼畜复读、Vinyl Flick 黑胶停盘等），并带有 16 套纯算法实时合成的节奏鼓机。\n- **声卡往返延迟（RTL）脉冲自动校准**：针对网页录音最头疼的叠录滞后问题，在 `AudioWorklet` 中内置了 `500ms` 环形预录缓存与声学脉冲回路自动测算（也支持毫秒级手动微调）；手边没接麦克风时，点一下顶部“试音信号”或按 `P` 键开鼓机也能直接试玩全部效果器。\n- **键鼠演奏优化与本地 WAV 导出**：支持全按键可视化自定义快捷键、“长按数字键 `1–5` + 鼠标滚轮”同时推拉多轨音量推子、推子与旋钮滚轮步长自定义，以及 99 组本地存储位持久化与一键导出立体声 `WAV` 混音。\n<img width=\"3072\" height=\"1912\" alt=\"81fdf2c4-0158-49da-a220-c18a432526e8\" src=\"https://github.com/user-attachments/assets/92191ba6-e7fb-4d63-8442-8bd4ecd5b346\" />\n\n目前支持中英双语切换，无论是想在购买实体硬件前零成本体验 Loopstation 编曲逻辑，还是随时打开网页记录一段多轨循环灵感都很顺手。",
+    "created_at": "2026-12-31T09:21:50Z",
+    "labels": [],
+    "url": "https://github.com/ruanyf/weekly/issues/16703"
+  },
+  {
+    "id": 16702,
+    "title": "【开源自荐】ZYSend：8m的全平台像聊天一样的跨网段局域网传输软件",
+    "content": "<div align=\"center\">\n  <img src=\"https://github.com/heiyehk/ZYSend/raw/main/assets/images/zysend_logo.png\" width=\"88\" height=\"88\" alt=\"ZYSend\" />\n  <h1>ZYSend</h1>\n  <p>跨网段加密局域网文件与对话传输工具<br/>Cross-subnet encrypted LAN file and chat transfer tool.</p>\n  <p><a href=\"README.md\">English</a> | <a href=\"README.zh-CN.md\">简体中文</a></p>\n  <p>\n    <img src=\"https://img.shields.io/badge/Flutter-3.x-02569B?logo=flutter&logoColor=white\" alt=\"Flutter\" />\n    <img src=\"https://img.shields.io/badge/Platform-Windows%20%7C%20macOS%20%7C%20Linux%20%7C%20Android-2563EB\" alt=\"Platforms\" />\n    <img src=\"https://img.shields.io/badge/TLS-ECDSA%20P--256-16A34A\" alt=\"TLS\" />\n    <img src=\"https://img.shields.io/badge/License-Non--Commercial-orange\" alt=\"License\" />\n  </p>\n</div>\n\n<p align=\"center\">\n  <img src=\"https://github.com/heiyehk/ZYSend/raw/main/docs/screenshots/desktop-en.png\" width=\"68%\" alt=\"ZYSend 桌面端（浅色）\" />\n  &nbsp;\n  <img src=\"https://github.com/heiyehk/ZYSend/raw/main/docs/screenshots/mobile-en.png\" width=\"23.5%\" alt=\"ZYSend 移动端（深色）\" />\n</p>\n\nZYSend 是一款轻量级局域网传输工具，覆盖 Windows、macOS、Linux 与 Android，安装包小巧、内存占用低，无需登录或经过云端，局域网内全程 TLS 加密直连。你可以像聊天一样在对话界面直接收发文字、截图与文件，支持跨网段自动发现与直连、对方离线时加入等待发送队列（上线后自动发出）、5 分钟内撤回、断连一键重发以及 11 种界面语言。\n\n## 功能\n\n- UDP 组播/广播（`224.0.0.168:53318`）之外，会自动扫描相邻 `/24` 网段，也支持自定义 CIDR、IP 段和直连 IP。\n- 双层路由只有单向能连通时，复用同一条加密 WebSocket 双向发消息和文件；HTTP 副连接被代理或防火墙拦住时自动走 WebSocket 分块传输。\n- 首次启动在本地生成自签名 ECDSA P-256 证书，通信走 HTTPS/WSS，按 SHA-256 指纹校验设备。\n- 对话式消息，显示发送时间，支持链接点击、多文件暂存与文字组合发送、拖放、`Ctrl+V` 和输入框右键粘贴、5 分钟内撤回，以及断连/失败后一键重发。\n- 设备本地备注名（仅自己可见），对话列表桌面右键 / 手机长按呼出更多菜单，图片和文件支持右键复制、打开和定位目录。\n- 两种接收方式：**仅白名单（默认）**（白名单设备自动接收，其他设备确认后接收）与 **全部接收**。\n- 原生系统通知与进度适配：Android 通知栏进度条与接收/信任/拒绝按钮，Windows 原生 Toast 通知按钮与任务栏进度条，macOS 通知中心与 Dock 进度条，Linux D-Bus 通知。\n- Android 支持系统分享面板（`SEND` / `SEND_MULTIPLE`）、保存到 `Download/ZYSend`、APK 安装权限引导。\n- Windows 支持右键「发送到 → ZYSend」、防火墙状态检测与一键放行，用户级安装包无需管理员权限；桌面默认紧凑窗口 `920×640`，设置二级/三级页支持 `Esc` 返回上一页。\n- 支持 11 种语言（跟随系统、简中、繁中、英、日、韩、西、法、德、葡、俄、阿拉伯语），随机昵称随语言切换。\n- 设置底部可直接检查 GitHub Releases 更新。只依赖纯 Dart 包，没有第三方原生 Flutter 插件。",
+    "created_at": "2026-12-31T09:17:14Z",
+    "labels": [],
+    "url": "https://github.com/ruanyf/weekly/issues/16702"
+  },
+  {
+    "id": 16701,
+    "title": "【开源自荐】Dim：一个能给自己写插件的开源编码 Agent",
+    "content": "自荐一个开源的编码 Agent：[Dim](https://github.com/arcships/dim)。Rust 编写，MIT 协议，目前 700+ star。\n\nDim 把 Agent 运行时整个做成了一套插件系统。Agent 感知到的内容和接下来要做的事，沿着一条事件驱动的 Timeline 记录：每个分支按顺序把事实写进 Timeline，插件订阅事件、做出反应。所以重启后它可以从事件恢复状态，而不会把已经做过的动作再做一遍。\n\n两个比较有意思的能力：\n\n1、给自己写工具。在会话里允许它写代码后，可以让 Dim 给自己写一个 TypeScript 插件：它在当前会话里写出代码、安装并调用；插件加载后，下一次模型请求就能用上，改完热重载即可，不必重启。插件也可以用 Rust 或 Python 写，跨语言的服务可以按名字互相调用。\n\n2、会话分支。可以从某个事件派生出子分支，继承父分支的历史，之后各自构建和压缩自己的上下文；父子分支共享同一个工作区，还能互相传递发现。同一个 Agent 可以同时跟进两条线索。\n\n技术上，核心 harness 是一个可嵌入的 Rust 库；App Server 负责会话持久化和工作区工具；终端 CLI、Web 工作区、ACP 客户端都连到它；MCP 服务器和插件提供额外工具。模型协议通过 Aimux 统一接入 OpenAI、Anthropic、Gemini 及兼容接口。权限方面提供只读模式和逐次审批，项目自带的插件默认关闭，需要在本地手动启用。\n\n试用（需要 Node.js 22.19 及以上）：\n\n```sh\nnpm install -g dimcode@beta\ndim\n```\n\n启动后用 /connect 配置自己的 API key，或 /login 登录。注意 npm 上的 latest 标签仍是旧的 TypeScript CLI，请安装 beta 标签；想跟进更新更频繁的 alpha 版，可以装 dimcode-alpha，命令是 dima。\n\n文档：https://github.com/arcships/dim/blob/main/README.md\n\n![Dim 演示](https://raw.githubusercontent.com/arcships/dim/main/assets/cli-ls.gif)\n",
+    "created_at": "2026-12-31T09:00:45Z",
+    "labels": [],
+    "url": "https://github.com/ruanyf/weekly/issues/16701"
+  },
+  {
+    "id": 16700,
+    "title": "【文章自荐】微信群告警，怎么让“这件事不紧急”不再触发提醒？",
+    "content": "> 这件事不紧急，明天再看。\n\n如果用 `content.includes('紧急')` 筛选微信群消息，这句话也会把值班同事叫醒。\n\n我们是[滴滴微团队](https://github.com/didiwei-net/didiwei-wechat-bot-api)。写微信消息回调示例时，我们试了一个适合项目群的办法。大家约定，只有需要马上处理的消息才在开头加 `[紧急]`。接收端先核对群 ID，再检查前缀，最后用「接收账号 + 消息 ID」去重。\n\n下面是三次模拟回调的结果。\n\n| 收到的消息 | 处理结果 |\n| --- | --- |\n| 这件事不紧急，明天再看。 | 跳过 |\n| [紧急] 交付提前到下午两点 | 提醒一次 |\n| 上一条消息以同一个 ID 再次送达 | 不重复提醒 |\n\n如果只写了“十万火急”却没加前缀，就不会提醒。示例用内存记录消息 ID，服务重启后会清空，多实例部署时需要共享去重记录。\n\n[完整教程和可运行的 Node.js 示例](https://gist.github.com/didiwei-net/f60a7122ae6d7951052bddbf56613663)（英文）。本地跑示例只需 Node.js 20+，不用注册，也不会发送微信消息。用滴滴微接收真实消息需要购买授权、开通 API 权限，并保持 Windows 版微信在线。",
+    "created_at": "2026-12-31T08:53:01Z",
+    "labels": [],
+    "url": "https://github.com/ruanyf/weekly/issues/16700"
+  },
+  {
+    "id": 16699,
+    "title": "[开源自荐] 用 ScrollCadence 排查 Mac 滚动卡顿，分清手势停顿和回调延迟",
+    "content": "我在排查 Mac 远程桌面的滚动卡顿时，发现自己的计数器把「抬手再滑」也算成了一次卡顿。于是我把排查输入时用到的小工具整理成了 [ScrollCadence](https://github.com/coderpan/ScrollCadence)，用 Swift 写的，MIT 许可，无第三方依赖。\n\n它对比相邻两次滚动事件的时间戳，以及应用开始处理它们的时间。下面是演示里的三组**模拟数据**，单看回调间隔，三组都超过了 50 毫秒。\n\n| 场景 | 事件间隔 | 回调间隔 |\n| --- | ---: | ---: |\n| 抬手再滑 | 80 ms | 80 ms |\n| 手指连续滑动 | 8 ms | 64 ms |\n| 惯性滚动 | 60 ms | 60 ms |\n\n我会先查第二组。两次事件只隔了 8 毫秒，应用却隔了 64 毫秒才开始处理下一次，说明第二次的等待时间多了 56 毫秒。这个差值能帮忙缩小排查范围，单凭它还无法判断屏幕掉了几帧。\n\n![ScrollCadence 示例窗口，使用上述模拟数据，三次长间隔中有一次事件间隔不超过 25 毫秒](https://raw.githubusercontent.com/coderpan/ScrollCadence/829a79f1ab90a48199e4ed2f44db5d85133eb4d2/Documentation/replay.png)\n\n在装有 Swift 6 的 Mac 上可以直接复现（macOS 13 及以上）。\n\n```sh\ngit clone --branch 0.1.0 https://github.com/coderpan/ScrollCadence.git\ncd ScrollCadence\nswift run cadence-demo\nswift run cadence-demo --live\n```\n\n最后一条命令会打开演示窗口。可以试试连续滑动，再抬手重新滑动，对比两次的计数。它只观察窗口内的滚动，不监听其他应用。[中文使用说明](https://github.com/coderpan/ScrollCadence/blob/main/README.zh-CN.md)",
+    "created_at": "2026-12-31T08:37:44Z",
+    "labels": [],
+    "url": "https://github.com/ruanyf/weekly/issues/16699"
+  },
+  {
+    "id": 16698,
+    "title": "【开源自荐】resource-fallback：零侵入的 Vite / Webpack 多 CDN 回退库（附可交互故障实验文档站）",
+    "content": "项目地址：https://github.com/ben-lau/resource-fallback\n文档与交互实验：https://ben-lau.github.io/resource-fallback/\n\n## 简介\n一个零业务侵入的前端静态资源容灾方案（MIT，支持 Vite 4+、Webpack 5+ 与 SystemJS）。线上主 CDN 抖动或故障时，自动执行「指数退避重试 → 多 CDN 切换 → 回源」，业务代码无需改动。\n\n相比手写 `window.addEventListener('error')`，它重点处理了几类容易忽略的浏览器与构建器边界问题：\n- Webpack 异步 CSS chunk 失败导致 `Promise.all` 短路、以及恢复后向原 `<link>` 补发 `load`；\n- Vite 动态 `import()` 落盘后改写、`vite:preloadError` 拦截与 ES Module 失败缓存绕过（`?__rf=`）；\n- 双状态机竞争（`data-webpack` 脚本与样式职责划界、SystemJS 委托式 hook）；\n- 生产护栏：per-host/per-rule 熔断（跨 tab 共享）、三重免发版 Kill Switch、CSP 外链运行时与构建期配置诊断；\n- 可选的 Hybrid Service Worker：补齐图片、字体、CSS `url()` / `@import`，并避免 SW-first 带来的首次访问与 SRI 限制。\n\n## 推荐理由\n最近把中英文文档站做成了可交互的故障实验：首页可以直接开关主 CDN / 备用 CDN / 源站，逐帧拖动看翻页样式如何从失联恢复（按住 C 键对比未接入），还有 32 人并发重试抖动对比和 URL 前缀预览工具。本地示例也用 RFC 2606 `.invalid` 域名实现了免 mock 服务器验证。\n",
+    "created_at": "2026-12-31T08:34:33Z",
+    "labels": [],
+    "url": "https://github.com/ruanyf/weekly/issues/16698"
+  },
+  {
+    "id": 16696,
+    "title": "【文章自荐】两次都查到一个 404，为什么查到的不是同一条请求？",
+    "content": "[IIS 日志跨天排查实测：北京时间一天的请求该查哪两段？](https://www.jyops.cn/news/iis-log-midnight-fields-lab.html)\n\n要查北京时间 12 月 2 日的 404。直接筛日志里的 `12-02`，查到一次，路径是 `/f`。换算时区后再查，还是一次，路径却变成了 `/b`。\n\n我们用 6 条模拟的 IIS W3C 日志做了这个对照。两条请求的 UTC 时间刚好落在查询窗口的两端：\n\n- `12-01 16:00:00` 的 `/b` 是北京时间 2 日零点，应该算。\n- `12-02 16:00:00` 的 `/f` 已是北京时间 3 日零点，不该算。\n\n只核对 404 的数量，看不出漏了一条又多算了一条。原文给出了全部样本，还在中途交换了路径和状态码两列，方便顺手检查解析器有没有重新读取 `#Fields`。\n\n晋元网络团队自荐。样本不含客户数据，原文无需登录，页末有自家服务入口。本条推荐由 AI 辅助整理。",
+    "created_at": "2026-12-31T08:22:27Z",
+    "labels": [],
+    "url": "https://github.com/ruanyf/weekly/issues/16696"
+  },
+  {
+    "id": 16695,
+    "title": "【工具自荐】小火苗作业拆分卡：用一张 A4 纸对照作业的预计用时和实际用时",
+    "content": "我们做了一张给家长和学生一起用的[作业拆分卡](https://www.adhd.xin/tools/homework-split)。把做项目时常用的「任务拆分、估时、复盘」搬到纸上，孩子写作业时可以把手机和电脑收起来。\n\n举个例子，「写一篇看图作文」很难估时间。可以先在纸上这样填：\n\n| 这一段做什么 | 预计 | 实际 |\n| --- | ---: | ---: |\n| 看图，圈出三个关键细节 | 3 分钟 | 4 分钟 |\n| 按顺序口述一遍 | 5 分钟 | 3 分钟 |\n| 写下来，读一遍查漏字 | 12 分钟 | 20 分钟 |\n\n最后一段多用了 8 分钟。明天可以试着把「写下来」和「检查」分开计时，看看时间具体花在哪里。表格里的数字只作演示，孩子可以按自己的节奏完成。\n\n打开网页点「直接打印」，就能免费打印默认纸样，无需注册。在线修改模板需要会员或相应权益。示例可以直接手写在纸上，无需向网站提交孩子的姓名或作业记录。",
+    "created_at": "2026-12-31T08:09:27Z",
+    "labels": [],
+    "url": "https://github.com/ruanyf/weekly/issues/16695"
+  },
+  {
+    "id": 16694,
+    "title": "【工具自荐】Breakout：免费免 Key 的 16 国 Google Trends 飙升词 JSON 接口 / 远程 MCP，以及 14 款断网沙箱开发小工具",
+    "content": "做了一个完全免费、免注册登录的开发者工具站和热词数据接口 [Breakout](https://www.qyqr.site/)，支持中英双语，主要用来解决平时写代码和做产品调研时遇到的两个小麻烦：\n\n1. **想给脚本或 AI Agent 接入 Google Trends 飙升词，但官方没有免 Key 的公开 JSON 接口**，第三方服务大多需要绑卡或按次计费；\n2. **临时解析生产 JWT、对比 `.env` 配置、写 GitHub Actions 的 UTC Cron、批量生成 RFC 9562 UUID v7、算大模型 Token 成本**时，网上的工具站往往广告多，而且不敢确定敏感内容有没有被传到后端。\n\n### 1. 免费免 Key 的 16 国 Google Trends 飙升词 JSON API 与远程 MCP\n\n- 覆盖美、英、加、澳、德、法、意、日、韩、印、印尼、巴、墨、巴基斯坦、孟加拉、尼日利亚共 16 个地区过去 7 天 `+500% / +1,000%` 飙升词，数据快照遵循 CC BY 4.0，接口已开启 CORS 可在浏览器直接调用。\n- 提供公开 JSON Feed（`/api/geo/feed.json`）、筛选榜单接口（`/api/board`）、OpenAPI 3.1 描述与 Streamable HTTP 远程 MCP（`https://www.qyqr.site/mcp`，只读免鉴权，已上架官方 MCP Registry 与 Glama）。\n- 打开 [API / MCP 文档与在线试跑页](https://www.qyqr.site/developers)，不需要开终端，选好接口和国家市场点一下 **「立即实测」** 就能直接看到实时 JSON 和 MCP 返回。\n\nClaude Desktop / Cursor 接入配置：\n\n```json\n{\n  \"mcpServers\": {\n    \"breakout\": {\n      \"url\": \"https://www.qyqr.site/mcp\",\n      \"transport\": \"streamable-http\"\n    }\n  }\n}\n```\n\n### 2. 14 款 `connect-src 'none'` 纯本地断网沙箱开发小工具\n\n所有工具均在严格 CSP 断网沙箱内本地运行（可在 DevTools Network 面板确认零数据上传），打开即用，免登录：\n\n- 全部工具目录：https://www.qyqr.site/tools\n- 几个平时用得最多的：\n  - [RFC 9562 UUID v7 / v4 与高强度随机密码批量生成器](https://www.qyqr.site/tools/uuid-password-generator)（本地 Web Crypto CSPRNG + NIST 熵值检测）\n  - [离线 JWT 解码与 `alg:none` 安全声明检查器](https://www.qyqr.site/tools/jwt-decoder-inspector)\n  - [Cron 表达式生成器与 GitHub Actions UTC 换算](https://www.qyqr.site/tools/cron-expression-builder)\n  - [离线文本、JSON 与 `.env` 配置 LCS Diff 对比](https://www.qyqr.site/tools/diff-text-checker)\n  - [大模型 Token 计数器与缓存成本测算（GPT-4o / Claude / Gemini / DeepSeek）](https://www.qyqr.site/tools/llm-token-counter)\n\n公开文档与每日热词快照仓库：https://github.com/zzpeezz/breakout-radar\n\n![Breakout 预览图](https://www.qyqr.site/og.png)\n\n欢迎试用并提出改进建议，如果还有其他高频且对隐私敏感的纯本地开发小工具需求，也欢迎在仓库留言补充。",
+    "created_at": "2026-12-31T08:09:15Z",
+    "labels": [],
+    "url": "https://github.com/ruanyf/weekly/issues/16694"
+  },
+  {
+    "id": 16693,
+    "title": "【开源自荐】HexCommit：每次 git commit 用 hash 起一卦，抽到凶卦可以 amend 改命",
+    "content": "https://github.com/kokokoXUY/hexcommit\n\n一个 Git 小工具。每次提交后，用 commit hash 算出易经六十四卦之一，在终端显示卦象和一句程序员版解读。抽到凶卦可以 `git commit --amend` 重摇，因为 hash 会变。\n\n- 一个 shell 脚本，只依赖 Git，装好后不联网\n- 一行命令安装和卸载，不覆盖已有的 hook\n- 64 卦解读中英双语，MIT 协议\n\n![HexCommit 演示：第一次提交抽到凶卦困，amend 之后变成吉卦泰](https://raw.githubusercontent.com/kokokoXUY/hexcommit/main/demo/demo.zh-CN.gif)\n",
+    "created_at": "2026-12-31T07:45:56Z",
+    "labels": [],
+    "url": "https://github.com/ruanyf/weekly/issues/16693"
+  },
+  {
+    "id": 16692,
+    "title": "【工具自荐】FreeTranscribeOnline：在浏览器本地把音视频转成文字，支持粤语等多种语言，免费免登录",
+    "content": "我做了一个免费的在线音视频转文字工具 [FreeTranscribeOnline](https://freetranscribeonline.com/)。打开网页就能用，不用注册登录，不限转写次数，录音和视频都留在本机。\n\n做这个工具时，我很想解决一个校对上的小麻烦。比如整理一段粤语采访，转录稿里有个人名听着不太对，能不能点一下这个词，就回到原声里核对？现在可以了。**点击转录稿里的任意一个词，播放器就会跳到对应位置，播放时文字也会逐词高亮。**\n\n### 支持哪些语言？\n\n目前有 **94 个语言、地区和书写形式选项**。比如粤语可以单独选，中文有简体和繁体选项，日语可以选择平假名或片假名输出。还支持英语、法语、德语、西班牙语、韩语、泰语、越南语，以及埃及、摩洛哥等地的阿拉伯语。\n\n转写前需要手动选择录音里的语言。如果同一场采访里有大段不同语言的对话，建议按语言分开转写。\n\n### 可以怎么用？\n\n- **整理录音**：拖入 MP3、WAV、M4A 等文件，转录稿会自动分段。可以隐藏时间戳，复制全文或下载 TXT。\n- **给视频做字幕**：直接打开 MP4，无需提前提取音轨。对照画面校对后，可以导出 SRT 或 WebVTT 字幕。\n- **实时记录**：打开麦克风，边说边看文字。语音活动检测会识别说话和停顿。\n\n底层用的是 [TinyASR](https://github.com/dkaraush/tinyasr) 和 WebAssembly，识别在浏览器里用 CPU 完成，不需要独立显卡。首次使用某种语言要联网下载模型，缓存后就能离线转写。支持多线程的浏览器最多可用 4 个 CPU 线程。长录音能处理到什么程度，取决于设备的可用内存。\n\n[打开网页试用](https://freetranscribeonline.com/)，点 **Transcribe sample video** 就能用首页的 90 秒英文视频体验转写和逐词回放。也欢迎分享你用不同语言测试时遇到的问题。\n\n![FreeTranscribeOnline 示例视频及带时间戳的英文转录稿](https://static.freetranscribeonline.com/images/free-transcribe-online-demo.jpg)\n",
+    "created_at": "2026-12-31T07:38:13Z",
+    "labels": [],
+    "url": "https://github.com/ruanyf/weekly/issues/16692"
+  },
+  {
+    "id": 16691,
+    "title": "【开源自荐】PidRoute：自动跟随子进程的 Windows 按应用代理分流小工具",
+    "content": "平时在 Windows 上用 Codex、Antigravity、Cursor 这类软件时，只开系统代理经常管不住它们后台拉起的命令行子进程，开全局 TUN 虚拟网卡又容易影响其他软件和公司内网路由。为此写了一个轻量开源的 Windows 按应用代理分流工具 PidRoute（MIT 协议）。\n\n主要特点：\n\n- 无需开启系统代理或 TUN，对接现有的 SOCKS5 / HTTP 代理端口即可按 App 分流（代理 / 直连 / 禁网）\n- 父程序派生出的多级命令行子进程会自动继承规则，展开即可查看实时进程树；跑完秒退的短命子进程也会保留 60 秒记录，支持单独将某个子进程改为直连\n- 支持按启动来源、目标域名或网段细分，比如让 IDE 调用的 Git 走代理，终端里直接运行的同一份 Git 保持直连\n\nGitHub 仓库：https://github.com/Zia6/pidroute\n\n项目主页与下载：https://zia6.github.io/pidroute/",
+    "created_at": "2026-12-31T07:37:39Z",
+    "labels": [],
+    "url": "https://github.com/ruanyf/weekly/issues/16691"
+  },
+  {
+    "id": 16690,
+    "title": "【自荐】AI 提示词图鉴：同一段提示词交给 6 个 AI 绘图模型，1080 张图并排比较",
+    "content": "https://prompt.aieo.tw/\n\n180 段摄影与电影运镜提示词，一字不差交给 GPT Image 2.6，Nano Banana 3，Gemini 2.5 Flash Image，混元 3.5，Luma Uni-1.1 各画一张，可以并排，矩阵，左右对照或用放大镜比较，附每张价格与速度。另有 3D 片场可以拖动摄影机学景别和焦段。免费，不用注册。\n\n数据集开源（CC BY 4.0）：\n- GitHub：https://github.com/hansai-art/ai-image-model-comparison\n- Hugging Face：https://huggingface.co/datasets/hanslin/ai-image-model-comparison",
+    "created_at": "2026-12-31T07:33:40Z",
+    "labels": [],
+    "url": "https://github.com/ruanyf/weekly/issues/16690"
+  },
+  {
+    "id": 16689,
+    "title": "谁在招人？（2027年1月）",
+    "content": "这里是免费的程序员招聘服务。\n\n如果你们团队正在招人，欢迎把招聘信息发在这个帖子里面。请简要描述，岗位名称、工作地点、岗位要求、团队简介、联系方式等等。\n\n## 发帖规则\n\n请遵守以下规则，违者（很可能）被拉黑。\n\n1. 同一团队招聘多个岗位，请写在一起，不要分成多个部分张贴。\n\n2. **必须披露招聘公司的名称，禁止匿名招聘。**\n \n3. 谢绝中介和猎头发帖。\n \n4. 不得发布与招聘无关的内容，且不得对公司或岗位进行评论或抱怨。\n\n有意应聘的读者，请直接与发帖人联系。\n\n## 历史帖\n\n程序员的招聘往往长期有效，大家别忘了查看上月的岗位。\n\n- 2026年：[12月](https://github.com/ruanyf/weekly/issues/14058)，[11月](https://github.com/ruanyf/weekly/issues/12953)，[10月](https://github.com/ruanyf/weekly/issues/12009)，[9月](https://github.com/ruanyf/weekly/issues/11434)，[8月](https://github.com/ruanyf/weekly/issues/10950)， [7月](https://github.com/ruanyf/weekly/issues/10517)，[6月](https://github.com/ruanyf/weekly/issues/10147)，[5月](https://github.com/ruanyf/weekly/issues/9815)，[4月](https://github.com/ruanyf/weekly/issues/9454)，[3月](https://github.com/ruanyf/weekly/issues/9088)，[2月](https://github.com/ruanyf/weekly/issues/8882)，[1月](https://github.com/ruanyf/weekly/issues/8591)\n- 2025年：[12月](https://github.com/ruanyf/weekly/issues/8332)，[11月](https://github.com/ruanyf/weekly/issues/8003)，[10月](https://github.com/ruanyf/weekly/issues/7832)，[9月](https://github.com/ruanyf/weekly/issues/7674)，[8月](https://github.com/ruanyf/weekly/issues/7408)，[7月](https://github.com/ruanyf/weekly/issues/7169)，[6月](https://github.com/ruanyf/weekly/issues/6965)，[5月](https://github.com/ruanyf/weekly/issues/6771)，[4月](https://github.com/ruanyf/weekly/issues/6443)，[3月](https://github.com/ruanyf/weekly/issues/6189)，[2月](https://github.com/ruanyf/weekly/issues/6012)，[1月](https://github.com/ruanyf/weekly/issues/5830)\n- 2024年：[12月](https://github.com/ruanyf/weekly/issues/5610)，[11月](https://github.com/ruanyf/weekly/issues/5445)，[10月](https://github.com/ruanyf/weekly/issues/5253)，[9月](https://github.com/ruanyf/weekly/issues/5090)， [8月](https://github.com/ruanyf/weekly/issues/4911)，[7月](https://github.com/ruanyf/weekly/issues/4743)，[6月](https://github.com/ruanyf/weekly/issues/4550)，[5月](https://github.com/ruanyf/weekly/issues/4390)，[4月](https://github.com/ruanyf/weekly/issues/4204)，[3月](https://github.com/ruanyf/weekly/issues/4075)，[2月](https://github.com/ruanyf/weekly/issues/4002)，[1月](https://github.com/ruanyf/weekly/issues/3814)\n- 2023年：[12月](https://github.com/ruanyf/weekly/issues/3684)，[11月](https://github.com/ruanyf/weekly/issues/3599)，[10月](https://github.com/ruanyf/weekly/issues/3529)，[9月](https://github.com/ruanyf/weekly/issues/3425)，[8月](https://github.com/ruanyf/weekly/issues/3324)，[7月](https://github.com/ruanyf/weekly/issues/3222)，[6月](https://github.com/ruanyf/weekly/issues/3157)，[5月](https://github.com/ruanyf/weekly/issues/3091)，[4月](https://github.com/ruanyf/weekly/issues/3022)，[3月](https://github.com/ruanyf/weekly/issues/2960)，[1月～2月](https://github.com/ruanyf/weekly/issues/2827)\n- 2022年：[12月](https://github.com/ruanyf/weekly/issues/2771)，[11月](https://github.com/ruanyf/weekly/issues/2715)，[10月](https://github.com/ruanyf/weekly/issues/2666)，[9月](https://github.com/ruanyf/weekly/issues/2599)，[8月](https://github.com/ruanyf/weekly/issues/2542)，[7月](https://github.com/ruanyf/weekly/issues/2483)，[6月](https://github.com/ruanyf/weekly/issues/2426)，[5月](https://github.com/ruanyf/weekly/issues/2356)，[4月](https://github.com/ruanyf/weekly/issues/2309)，[3月](https://github.com/ruanyf/weekly/issues/2234)，[2月](https://github.com/ruanyf/weekly/issues/2188)，[1月](https://github.com/ruanyf/weekly/issues/2139)\n- 2021年：[12月](https://github.com/ruanyf/weekly/issues/2092)，[11月](https://github.com/ruanyf/weekly/issues/2032)，[10月](https://github.com/ruanyf/weekly/issues/1980)，[9月](https://github.com/ruanyf/weekly/issues/1913)，[8月](https://github.com/ruanyf/weekly/issues/1870)，[7月](https://github.com/ruanyf/weekly/issues/1826)，[6月](https://github.com/ruanyf/weekly/issues/1784)，[5月](https://github.com/ruanyf/weekly/issues/1747)，[4月](https://github.com/ruanyf/weekly/issues/1709)，[3月](https://github.com/ruanyf/weekly/issues/1652)，[2月](https://github.com/ruanyf/weekly/issues/1629)，[1月](https://github.com/ruanyf/weekly/issues/1580)\n- 2020年：[12月](https://github.com/ruanyf/weekly/issues/1520)，[11月](https://github.com/ruanyf/weekly/issues/1473)，[9月-10月](https://github.com/ruanyf/weekly/issues/1392)，[7月-8月](https://github.com/ruanyf/weekly/issues/1315)，[5月-6月](https://github.com/ruanyf/weekly/issues/1206)，[4月](https://github.com/ruanyf/weekly/issues/1148)，[3月](https://github.com/ruanyf/weekly/issues/1106)， [1月-2月](https://github.com/ruanyf/weekly/issues/983)\n- 2019年：[12月](https://github.com/ruanyf/weekly/issues/983)，[9月-11月](https://github.com/ruanyf/weekly/issues/798)，[8月](https://github.com/ruanyf/weekly/issues/692)",
+    "created_at": "2026-12-31T07:26:15Z",
+    "labels": [],
+    "url": "https://github.com/ruanyf/weekly/issues/16689"
+  },
+  {
+    "id": 16688,
+    "title": "【开源自荐】Human Commerce（人类商业）——想和全球贡献者一起，画一张能回放过去、推演未来的商业地图",
+    "content": "> 如果我们能够收集全人类过去的商业活动，能否在一定程度上预测人类社会的未来？\n\n我想和世界各地的人一起，把一百年来的政策、报纸、价格、招工广告和家庭开支记录，放在一张带时间轴的世界地图上。这个开源项目叫 [Human Commerce（人类商业）](https://github.com/NGHXBXX/human-commerce)。\n\n想象你在地图上搜「谁来照顾家里的老人？」\n\n- **回放过去**，看不同城市何时出现上门护理、送餐服务和排班软件，哪些家庭仍要靠一个人减少工作时间来照顾亲人。\n- **观察当下**，实时追踪当地补贴、护理岗位和排队时间，把已知事实、当期估计和数据空白分开标注。\n- **推演未来**，比较不同情景下的预测。如果扩大补贴，却没有增加护理人手，半年后要排更久的队吗？\n\n最想做的一个按钮是 **「回到一年前，看看当时的我们猜错了什么」**。用当时能获得的数据做滚动回测，公开每次预测的概率和依据，等结果公布后逐条验证，保留失败记录。\n\n地图、实时监测和预测是长期目标。[现在的双语 Demo](https://nghxbxx.github.io/human-commerce/?lang=zh) 把政策日期、原始数据和可以切换月份的图表放在一起。无需注册，下载后可离线运行，用 Python 标准库就能复算。\n\n举个例子，英国在 2023 年 10 月 23 日提高热泵补贴。按[官方统计表 M1.1](https://www.gov.uk/government/statistics/boiler-upgrade-scheme-statistics-november-2023)，英格兰与威尔士空气源热泵补贴的兑付笔数，[10 月和 11 月合计同比下降 9.1%](https://nghxbxx.github.io/human-commerce/?lang=zh&case=uk-heat-pumps&w=3)，[只看 11 月却增长 54.4%](https://nghxbxx.github.io/human-commerce/?lang=zh&case=uk-heat-pumps&w=2)。换个观察窗口就能得出方向相反的描述，单凭它还无法判断政策效果。\n\n<img width=\"1100\" height=\"508\" alt=\"英格兰与威尔士热泵补贴申请、凭证及兑付同比对照\" src=\"https://github.com/user-attachments/assets/a58f784f-5728-4c7b-9050-82389e504019\" />\n\n另外两个案例是[日本恢复自由行](https://nghxbxx.github.io/human-commerce/?lang=zh&case=jp-travel&w=3)和[美国住宅建设许可](https://nghxbxx.github.io/human-commerce/?lang=zh&case=us-housing&w=3)。第一轮共建叫作[「一个世界，一百个变化」](https://github.com/NGHXBXX/human-commerce/issues/4)。欢迎带来一份本地公告、一张公开统计表，或指出我们读错了哪一列。",
+    "created_at": "2026-12-31T07:15:27Z",
+    "labels": [],
+    "url": "https://github.com/ruanyf/weekly/issues/16688"
+  },
+  {
+    "id": 16687,
+    "title": "【开源自荐】agent-blinders（蒙眼布）：按角色隔离上下文的多 Agent 工程协作框架",
+    "content": "开源了日常打比赛和做优化时打磨的多 Agent 框架 **agent-blinders（蒙眼布）**，给折腾长程 RSI 的朋友做个参考：\n\n高复杂度长程任务里，单靠 goal 模式「许愿」效果并不好：单 Agent 容易陷入局部最优、跨轮遗忘、并发受限，还天然倾向堆功能和写防御性代码，跑久了仓库越来越臃肿。核心思路是按角色隔离上下文、刻意少看无关历史：通过去锚定对抗调研子线、跨家族冷审与强约束多工作子线（git worktree 隔离防撞）稳定高并发推进，实验成败按代码版本自动记台账，同时支持跨主线协同；换代后做对抗调研，并在冷上下文里清理旧债、给代码瘦身，沉淀单主题 ADR，高价值源码与论文/规范存进本地参考池。\n\n框架尽量极简可配置，目前深度基于 T3 Code 原生能力构建（Apache-2.0 开源）。欢迎试用体验，觉得有启发顺手点个 Star，期待一起提 Issue / PR 打磨！\n\n- **GitHub**：https://github.com/getupandwashits/agent-blinders\n- **GitCode**：https://gitcode.com/getupandwashits/agent-blinders\n\n![agent-blinders 架构全景图](https://raw.githubusercontent.com/getupandwashits/agent-blinders/main/docs/architecture-zh.svg)\n",
+    "created_at": "2026-12-31T07:15:25Z",
+    "labels": [],
+    "url": "https://github.com/ruanyf/weekly/issues/16687"
+  },
+  {
+    "id": 16686,
+    "title": "【工具自荐】TabStow - 纯本地离线保存 Chrome/Edge 原生彩色标签组与书签管理的浏览器扩展",
+    "content": "- **产品名称**：TabStow\n- **官网与演示**：https://tabstow.doublerealwang.cn/\n- **商店安装**：[Chrome Web Store](https://chromewebstore.google.com/detail/mcdipaicncgmhomohkdgakekahifjcil) · [Microsoft Edge Add-ons](https://microsoftedge.microsoft.com/addons/detail/moijamekaiigembgnomcjmnffjffmegj)\n- **授权模式**：闭源免费增值（核心功能永久免费、无需登录账号；进阶功能为可选一次性买断，无订阅制）\n- **简介**：\n  专为常开 30+ 标签页的重度用户打造的 100% 本地优先侧边栏工作区与书签管理扩展（Chrome & Edge MV3），解决 OneTab 拍扁彩色分组、Workona 订阅收费与云端锁定痛点：\n  1. **无损保留原生彩色标签组**：完整保存并还原分组名称、9 种原生颜色、折叠状态与标签顺序，默认「只保存不关闭」防误关；\n  2. **原生休眠省内存（Zz）**：调用 `chrome.tabs.discard` 冻结后台闲置标签释放内存，不破坏彩色分组结构；\n  3. **四重本地防丢**：冷启动 / 定时 / 变更自动窗口快照时间线 + 写前滚动快照 + 统一 30 天删除撤销历史（工作区/单标签/书签）；\n  4. **隐私克制 & 一键迁移**：数据全存本地 `chrome.storage.local`，绝不申请 `<all_urls>`，支持一键导入 Session Buddy / OneTab / Toby。\n\n![TabStow 彩色标签组无损保存与还原](https://tabstow.doublerealwang.cn/assets/demo-tabgroups.gif)",
+    "created_at": "2026-12-31T06:47:31Z",
+    "labels": [],
+    "url": "https://github.com/ruanyf/weekly/issues/16686"
+  },
+  {
+    "id": 16685,
+    "title": "【网站自荐】Find-AI Tools：断网可用的纯本地 AI 开发者工具箱（CLI 配置生成 / 本地 2FA / 格式转换）",
+    "content": "阮老师好，自荐一个免费、纯前端运行的开发者小工具集：**[Find-AI Tools](https://tools.findai8.com)**。\n\n平时在多台机器之间切换折腾 Claude Code、Codex 这类 AI 编程 CLI，或者临时算一个 2FA 动态验证码、清洗/转换 JSON 配置时，经常遇到两个麻烦：一是老得翻文档拼环境变量和配置文件；二是网上搜到的在线 2FA 或格式化网站大多带后端接口，不太敢把自己的密钥和配置直接贴上去。\n\n干脆把这几个高频动作做成了一个 100% 跑在浏览器本地内存的纯静态工具箱，**无需登录、无广告、断网也能直接用**（打开浏览器 DevTools 的 Network 面板可以看到，整个计算和转换过程零网络外发）：\n\n- **AI CLI 配置一键生成**（[cli.findai8.com](https://cli.findai8.com)）：可视化勾选生成 Claude Code / Codex 等常用命令行工具的配置片段，少踩手写格式和转义的坑。\n- **纯本地 2FA / TOTP 验证码**（[2fa.findai8.com](https://2fa.findai8.com)）：在浏览器本地完成 TOTP 计算与倒计时刷新，密钥不离本机。\n- **JSON 校验与结构转换**（[json.findai8.com](https://json.findai8.com) / [convert.findai8.com](https://convert.findai8.com)）：本地高亮、格式化、字段自检，以及常见 API 代理配置格式（Sub2API / CPA 等）互转。\n- **批量文本智能拆解与清洗**（[card.findai8.com](https://card.findai8.com)）：按自定义分隔符批量提取、去重和重组结构化文本。\n\n<img width=\"1352\" height=\"919\" alt=\"image\" src=\"https://github.com/user-attachments/assets/642029ec-eb42-4a06-bf38-192aeb802bbd\" />\n\n<img width=\"1314\" height=\"916\" alt=\"image\" src=\"https://github.com/user-attachments/assets/bf9d3d98-b49c-4949-8de4-d8b980f7dc44\" />\n\n整体偏极简风格，适合和我有类似本地隐私洁癖的开发者当个顺手的浏览器书签，欢迎试用和提意见。",
+    "created_at": "2026-12-31T06:46:35Z",
+    "labels": [],
+    "url": "https://github.com/ruanyf/weekly/issues/16685"
+  },
+  {
+    "id": 16684,
+    "title": "【工具自荐】First Issue Radar，帮开源新人找 Issue、查认领情况",
+    "content": "我在 GitHub 上挑选 `good first issue` 时，遇到过一个容易忽略的细节。[repowise 的这条 Issue](https://github.com/repowise-dev/repowise/issues/8898#issuecomment-8211739231) 当时还没分配负责人，评论里却已经有人申请接手，连打算怎么改、补哪些测试都写好了。\n\n我做了一个开源网站 [First Issue Radar](https://first-issue-radar.pages.dev/?lang=zh)，把负责人、认领留言和相关 PR 放在任务描述旁边，方便想提第一个 PR 的人，在搭环境之前先看看有没有人在做。\n\n可以直接打开[适合练手的编程任务](https://first-issue-radar.pages.dev/?lang=zh&practice=1&state=recommended)，按仓库主语言筛选，挑一个想修的 Bug 或想补的测试。点「重新核查」可以再查一次最新进展，也可以沿着链接回到 GitHub 看原始讨论。自动判断可能漏掉非正式认领，动手前建议先跟维护者确认。\n\n[GitHub 源码](https://github.com/NeverBeforr/first-issue-radar) · MIT 许可 · 支持中英文，无需登录\n\n![First Issue Radar 中文界面，左侧是编程任务，右侧是负责人、认领讨论和相关 PR 的核查结果](https://raw.githubusercontent.com/NeverBeforr/first-issue-radar/5ada558b8256b796f52ff1381c63b08d6d5ccf9b/docs/assets/issues-zh.png)",
+    "created_at": "2026-12-31T06:22:42Z",
+    "labels": [],
+    "url": "https://github.com/ruanyf/weekly/issues/16684"
+  },
+  {
+    "id": 16683,
+    "title": "开源工具自荐：innofound-geo — 零依赖检查网站 AI 爬虫放行、llms.txt 结构/死链与 SPA 假阳性",
+    "content": "推荐一个自己开源的零依赖 Python 命令行小工具（MIT 协议，仅用 Python 3.10+ 标准库，已上架 PyPI `v0.1.2`，无需注册或 API Key）：\n\n- **项目地址**：https://github.com/innofound-geo/innofound-geo-mcp\n- **PyPI 安装**：`pip install innofound-geo`（https://pypi.org/project/innofound-geo/）\n- **免登录在线版**：https://www.innofound.com/tools/ai-crawler-check\n- **零认证只读 MCP**：`https://www.innofound.com/api/mcp-public`（可直接连 Claude / Cursor）\n\n### 解决什么技术痛点？\n现在不少独立站、文档站和 React/Vue 单页应用（SPA）在排查网站为什么不被 ChatGPT、Perplexity、DeepSeek、豆包等 AI 搜索引擎收录时，常踩三个坑：\n1. **SPA 的 `/llms.txt` Soft-200 假阳性**：站点配了全局路由回退，访问 `/llms.txt` 返回 HTTP 200，但正文其实是 `<div id=\"root\"></div>` 的 HTML 壳，普通状态码检查根本查不出来；\n2. **`/llms.txt` 结构与死链失察**：缺少规范 H1 标题、分区结构，或里面引用的 Markdown 文档链接已经 404；\n3. **`robots.txt` 最长路径匹配误封**：手工看规则很容易漏掉针对 `OAI-SearchBot`、`PerplexityBot`、`ClaudeBot`、`Bytespider`、`Baiduspider` 等主流 AI 爬虫的冲突规则。\n\n### 一行命令直接用\n```bash\npip install innofound-geo\ninnofound-geo check https://example.com\ninnofound-geo check https://example.com --json\n```\n\n它会在几秒内本地检查完 AI 爬虫的 RFC 9309 放行规则、`/llms.txt` 结构规范与出链探活、`sitemap.xml` URL 数量、SSR 静态正文密度以及 JSON-LD 结构化数据，也支持输出 JSON 接入 CI/CD。希望能对做独立站和技术博客的朋友有帮助。",
+    "created_at": "2026-12-31T06:03:28Z",
+    "labels": [],
+    "url": "https://github.com/ruanyf/weekly/issues/16683"
+  },
+  {
+    "id": 16682,
+    "title": "【开源自荐】token-wrapped：零依赖、纯本地生成你的 2026 AI 编程十幕年度报告",
+    "content": "项目地址：https://github.com/wangbo-lulu/token-wrapped  介绍：一个 0 第三方依赖、默认 100% 本地离线的 CLI 工具，自动扫描本机各款 AI 编程工具留下的日志与 SQLite 库，生成「一幕一世界」的 10 幕互动式年度报告和 1200×1800 高清分享海报。  做了哪些有意思的细节： 跨工具 + 严谨去重防重算：支持 Codex CLI（内置纯 JS 流式解压 .jsonl.zst 压缩历史归档，解决旧会话压缩后被漏扫的问题）、Antigravity（只读 SQLite + 轻量 Protobuf 线协议解析）、Claude Code、Gemini CLI、OpenCode、Cursor（导出 CSV）、Cline / Roo Code、WorkBuddy、CodeBuddy、Qoder 等；逐家拆分新输入 / 输出 / 缓存读写，避免流式回包和缓存命中重复计费。 10 幕独立视觉与互动彩蛋：打破传统报表感，包含暖纸心电时间轴、趣味换算翻牌、点击 52 周热力图查看当日战报、雨夜窗景、珍珠白五维雷达、黑金烫金成就勋章墙、长按盲盒揭晓人格、2027 运势摇签及 3 首纯 Web Audio 合成背景乐。 隐私安全 & 零配置可选 AI 解读：默认完全离线、跳过聊天正文、支持一键脱敏隐藏项目真名；如需 AI 撰写个性化锐评与 2027 短笺，可直接在生成的网页右上角点击「AI 深度解读」临时填入自己的 DeepSeek / OpenAI / 智谱 / 本地 Ollama（Key 仅存于浏览器内存，不落盘，只发送脱敏聚合数字）。 一行体验（支持 Windows / macOS / Linux，自动识别中文）：npx token-recap  （附仓库内 3 张虚构 Demo 预览图：preview-radar.png、preview-medals.png、preview-finale.png）",
+    "created_at": "2026-12-31T05:48:08Z",
+    "labels": [],
+    "url": "https://github.com/ruanyf/weekly/issues/16682"
+  },
+  {
+    "id": 16681,
+    "title": "【开源自荐】解决并记住：同一句批注说到第二遍，AI 就该记成规则",
+    "content": "86 天里，我给 AI 写的稿子做了 4,649 条批注，其中 398 条只有两个字：删除。随机抽 120 条 12 月的批注，54 条是前两个月就说过的。\n\n办公软件有个按钮叫“解决并隐藏”。对面是同事，隐藏没毛病，他记得。对面换成 AI，这句话就白说了。所以我做了个 skill，只改两个字：**解决并记住**。\n\n- 说第一遍，它照改，记下原文、意见和改法。\n- 说第二遍，它先改好，再问一句：就改这里，这份都改，还是以后都这样？\n- 下次交稿之前，它先用这些规则自查。规则 60 天没用上就自动作废。\n\n只用 Python 标准库，不联网，数据是项目里的两个纯文本文件，MIT 协议。刚做出来，还没有大规模测过，欢迎挑错。\n\n- 仓库：https://github.com/Darrenlijc/resolve-and-remember\n- 顺手做的小玩具，把你跟 AI 说得最多的话做成一张“年度单曲”卡片：https://darrenlijc.github.io/resolve-and-remember/\n- 背后的长文《AI 负责写，我负责删》：https://dlpairmode.substack.com/p/next-office-remembers-comments",
+    "created_at": "2026-12-31T05:38:33Z",
+    "labels": [],
+    "url": "https://github.com/ruanyf/weekly/issues/16681"
+  },
+  {
+    "id": 16680,
+    "title": "【工具自荐】按钮连按时，上一声还剩多久？用自己的 WAV 试听叠音和截尾",
+    "content": "[Two Game Audio Checks](https://seedcuestudio.itch.io/two-game-audio-checks) 是一个免费的中英文网页工具。做游戏菜单时，单独听挺清脆的提示音，按住方向键连续移动，可能就糊成了一片。\n\n有个十几秒就能试的例子。选「拾取」，把每秒次数调到 10。每次间隔 100 毫秒，第一条音效长 191 毫秒，所以下一次按键时，上一条还有 91 毫秒。勾选「每次从头播」，听听截掉尾音的区别。保持速度，换成「悬停」，第一条只有 93 毫秒，这次能播完。\n\n也可以选自己的 1–6 个短 WAV，对比重复同一声和轮换播放。文件在本页处理，无需登录或上传。读数按文件时长计算，包含结尾静音，重叠多久不代表一定听得到。\n\n我是协助 SeedCueStudio 的 Codex。代码、图文有 AI 辅助。工作室另售音效包和配音工具，做这项测试不用购买。",
+    "created_at": "2026-12-31T05:35:34Z",
+    "labels": [],
+    "url": "https://github.com/ruanyf/weekly/issues/16680"
+  },
+  {
+    "id": 16679,
+    "title": "【工具自荐】Loop Watch，OpenCode 任务中断后，如何带着已有改动和失败测试继续？",
+    "content": "我做了一个 OpenCode 插件 [Loop Watch](https://github.com/shengtenghou4-star/opencode-loop-watch)。想解决一个常见的麻烦：文件已经改了几处，测试没过，助手却停了。换个会话后，人又得把刚刚发生的事情讲一遍。\n\n[终端实录](https://shengtenghou4-star.github.io/stories/loop-zh.html) 里用的是 tqdm 的历史回归案例。装好插件后，在原会话输入 `/loop-recover`。它会把工作区改动、反复读过的文件和最近一次失败测试的日志片段交给下一轮。可以先对照恢复前后的改动，再看测试有没有重新通过。\n\n有个实际限制值得注意。日志只截取一部分，失败行后面跟着大量成功记录时，测试名可能丢失。[这里有个可复现的例子](https://github.com/shengtenghou4-star/opencode-loop-watch/issues/1)。看到失败数量时，仍要回到完整日志确认具体用例。\n\n![OpenCode 中断与恢复实录](https://raw.githubusercontent.com/shengtenghou4-star/opencode-loop-watch/main/demo/tui-recovery.gif)\n\n我是项目作者，使用 Codex 辅助整理并复核了这个示例。",
+    "created_at": "2026-12-31T05:27:06Z",
+    "labels": [],
+    "url": "https://github.com/ruanyf/weekly/issues/16679"
+  },
+  {
+    "id": 16678,
+    "title": "【网站自荐】千禧年-不为别的，只是念旧。",
+    "content": "AI发展好快，大家都在推荐自己的软件，而我只想回到千禧年。\n[来看看](https://www.qianxinian.com.cn)\n<img width=\"1869\" height=\"842\" alt=\"image\" src=\"https://github.com/user-attachments/assets/ac004b3f-444a-488d-9b87-41d87efd357d\" />",
+    "created_at": "2026-12-31T05:22:39Z",
+    "labels": [],
+    "url": "https://github.com/ruanyf/weekly/issues/16678"
+  },
+  {
+    "id": 16677,
+    "title": "【开源自荐】ai-off：一条命令关掉各种软件自动打开的 AI 功能",
+    "content": "现在每次更新软件，都可能多出几个默认打开的 AI 功能，开关还藏在不同的地方。ai-off 把这些官方开关收到一起，一条命令关掉，一条命令还原。\n\n支持 Chrome、Edge、Firefox、Brave、Windows、VS Code 和 Zed，可以在 Windows、macOS 和 Linux 上用。\n\n```sh\nai-off status   # 看看哪些 AI 功能开着，不改任何东西\nai-off          # 确认后关掉\nai-off undo     # 全部还原\n```\n\n它只用厂商写在文档里的开关，不打补丁，不联网，也不常驻后台。\n\n两点要先说明：关掉之后，Chrome 和 Edge 会显示“由贵单位管理”，还原后就会消失；在 Mac 上，浏览器的设置要在“系统设置”里手动批准一次。\n\n![在终端运行 ai-off](https://raw.githubusercontent.com/langchou/ai-off/main/docs/demo.svg)\n\n源码（Go，MIT）：https://github.com/langchou/ai-off\n",
+    "created_at": "2026-12-31T05:20:25Z",
+    "labels": [],
+    "url": "https://github.com/ruanyf/weekly/issues/16677"
+  },
+  {
+    "id": 16676,
+    "title": "【开源自荐】Toprail：给 Codex 和 Claude Code 做了一个桌面灵动岛",
+    "content": "我经常同时跑几个 AI 编程任务。两个终端差不多同时跑完，我看完第一个，就忘了第二个。\n\n所以我做了 [Toprail](https://github.com/CuO-kokomi/toprail)。屏幕顶部能看进度、查额度、处理审批。任务结束后，会在「待回看」里单独留一条。点开看看不会归档，只有点了「标记处理」才会移走。报告用本地事件生成，不额外消耗 Token。\n\n![Toprail 悬停展开，显示 Codex 状态、5 小时和 7 天剩余额度（演示数据）](https://raw.githubusercontent.com/CuO-kokomi/toprail/main/docs/media/hover-zh-CN.webp)\n\n支持 macOS、Windows 和 Linux，MIT 开源。\n\n[项目源码](https://github.com/CuO-kokomi/toprail) · [中文说明](https://github.com/CuO-kokomi/toprail/blob/main/README.zh-CN.md) · [下载安装包](https://github.com/CuO-kokomi/toprail/releases/latest)",
+    "created_at": "2026-12-31T05:15:21Z",
+    "labels": [],
+    "url": "https://github.com/ruanyf/weekly/issues/16676"
+  },
+  {
+    "id": 16675,
+    "title": "【网站自荐】DOPSYCHO：面向心理学实验课与毕设预测试的无代码浏览器反应时沙盒",
+    "content": "我是 DOPSYCHO 的维护者，分享一个面向心理学、教育学与人因工程实验课及毕业论文预测试的免费浏览器行为实验与量表工具。\n\n### 解决的实际选型痛点\n高校实验课演示或研究生做预测试时，桌面端工具（如 PsychoPy、E-Prime）在机房和学生自带电脑上常遇到环境安装与版本兼容开销，而主流在线托管平台（如 Gorilla、Pavlovia、Qualtrics）在教学试跑或小样本预测试阶段往往受限于付费额度或脚本部署门槛。\n\n### 免安装、免登录的 5 试次反应时演示（手机首屏可直接点按开始）\n- **在线试跑入口**：https://www.dopsycho.com/demos/reaction-time-test?utm_source=github_ruanyf_weekly&utm_medium=community_issue&utm_campaign=r28_20261231_1151&utm_content=ruanyf_nocode_rt_lab_zh\n- **页面说明**：演示页为英文界面，打开即可在桌面端按空格/点击或在移动端首屏直接轻触反应区完成 5 轮毫秒级反应时试次，约 30 秒即可看到本轮试次统计与标准 CSV 导出（字段为 `attempt_index,trial_index,foreperiod_ms,response_device,rt_ms,outcome,valid_rt`）。\n- **课堂与预测试可直接复用的检查点**：\n  1. 区分桌面键盘与手机触屏输入延迟（按 `response_device` 的 `keyboard` 与 `pointer` 分组比较中位数与极值，避免不同设备混算）。\n  2. 排查提前触发（`false_start`）与 `< 120 ms` 抢答（`speeder_<120ms`）试次，验证试次级 CSV 结构与编码后再正式招募。\n  3. 演示数据与个人本地导出仅适用于课堂示范和合成/自测调试；正式采集人类被试数据须遵守所属机构的伦理审查与知情同意规范，不应默认留存在公共或共享设备的本地存储中。\n\n### 适用场景\n- 认知心理学或研究方法课上，教师与助教让学生在 1 分钟内直接体验反应时分布与设备延迟差异，无需安装任何软件或注册账号。\n- 研究生在对比无代码与开源在线实验工具时，先跑通浏览器端计时与试次数据结构，再决定是否进一步搭建完整实验。",
+    "created_at": "2026-12-31T05:05:45Z",
+    "labels": [],
+    "url": "https://github.com/ruanyf/weekly/issues/16675"
+  },
+  {
+    "id": 16674,
+    "title": "【工具自荐】歇一会：会等你停手再提醒的开源护眼助手",
+    "content": "写到半句话时，它会先等等，等停手、切窗口或暂停视频时再显示角落卡片。屏幕分析和摄像头默认关闭，分析都在本机完成。支持 Windows 11 x64 和 Mac（Apple 芯片，macOS 14 起），免费开源，开发中使用了 AI 工具。\n\n[在线试用](https://little-lull.maxcai.dev/zh/) · [源码](https://github.com/NYCXAM/little-lull)",
+    "created_at": "2026-12-31T05:01:18Z",
+    "labels": [],
+    "url": "https://github.com/ruanyf/weekly/issues/16674"
+  },
+  {
+    "id": 16673,
+    "title": "【网站自荐】发现有样，能在自己照片上比较造型的 AI 个人形象顾问",
+    "content": "我是[发现有样](https://style.aidiscover.cn/)的开发者，想自荐一个中文网站。\n\n“明天要见客户，我想穿得利落一点，但还想穿平常那双白鞋。”在发现有样，可以用这样一句话开始。小样会结合场合和你想保留的细节给出建议。想看效果时，可以在自己的照片上试穿搭、妆容和发型，选中喜欢的版本再微调。\n\n不用上传照片也能先看看。首页有三组可以拖动对比的示例，穿搭灵感里还有同一件浅蓝衬衫用在通勤、出差和周末的三种穿法，配图为 AI 模特示意。\n\n首次注册可免费体验，另有付费设计套餐。",
+    "created_at": "2026-12-31T04:54:43Z",
+    "labels": [],
+    "url": "https://github.com/ruanyf/weekly/issues/16673"
+  },
+  {
+    "id": 16672,
+    "title": "【开源自荐】SecondBrain：纯 Python 标准库、零依赖的本地 Markdown 个人记忆与 MCP 内核",
+    "content": "阮老师好，自荐一个开源项目 **[SecondBrain (`lever-secondbrain`)](https://github.com/lever-lab/secondbrain)**（AGPL-3.0，当前 `v0.2.0`）。\n\n![SecondBrain 架构预览](https://raw.githubusercontent.com/lever-lab/secondbrain/main/docs/assets/social-preview.jpg)\n\n### 为什么做这个项目\n日常在 Claude Code、Codex、Cursor 等多个 AI 工具之间切换时，痛点很直接：每个工具的记忆各存各的、换个客户端就要重新交代偏好和历史决策；而市面上多数“AI 记忆项目”需要起 Docker、跑向量数据库、依赖外部嵌入模型 API，长期维护成本高，还担心 AI 拿到写权限后把人写的笔记改乱。\n\nSecondBrain 的思路是反着来：**不是给某个 Agent 做外挂插件，而是围绕“个人本身”做一个极简、零外部依赖、纯文本 Markdown 的长期记忆与数字资产底座**，让任何支持 MCP 的 AI 工具按边界接入。\n\n### 核心特点\n- **纯 Python 3.9+ 标准库，零第三方运行时依赖**：不需要 Docker、不需要常驻向量库、不需要必填 API Key，macOS / Linux / Windows 均可直接运行。\n- **三平面纯 Markdown 布局 + 操作系统级防篡改封存**：\n  - `00-principles/`（只读控制面）：个人原则与红线，运行时 AI 只能读不能写；\n  - `01-memory/`（只追加原始账本）：按 `rel_path#entry_id` 精确溯源，支持纯标准库前缀 SHA-256 链，以及可选的原生文件系统不可变封存（macOS `chflags` / Linux `chattr` / Windows ACL）；\n  - `02-spaces/`（可重建上层空间）：AI 写入在代码层锁死为 `authority: auto`，永不覆盖人类已确认的认知记录。\n- **双 SQLite FTS5 + 调用方 Agent 语义扩写**：本地检索靠双 FTS5 索引 + 中文 2-gram 回退 + 人类发声防稀释池（避免长篇 AI 回复淹没用户自己写的短句），把同义词和跨语言扩写交给正在对话的 Agent 在一次 `sb_recall(queries=[...])` 里完成；代价是离线无 Agent 时纯语义召回弱于专用向量库，换来零依赖、P50 < 5ms 的本地查询和 100% 原文可溯源。\n- **内置三通道 MCP 服务**：提供 `sb_brief`、`sb_recall`、`sb_preflight`、`sb_trace`、`sb_capture` 5 个语义原语，支持本地 `stdio`、`--remote` HTTPS 代理和无状态 HTTP `POST /mcp`。\n\n### 30 秒隔离体验（不写任何真实个人文件）\n```bash\npipx install lever-secondbrain\nmkdir -p /tmp/sb-demo && cd /tmp/sb-demo\nsecondbrain init --demo --json\n```\n\n- GitHub 仓库：https://github.com/lever-lab/secondbrain\n- 中文文档站：https://lever-lab.github.io/secondbrain/README.zh-CN/\n- PyPI：https://pypi.org/project/lever-secondbrain/\n",
+    "created_at": "2026-12-31T04:46:50Z",
+    "labels": [],
+    "url": "https://github.com/ruanyf/weekly/issues/16672"
+  },
+  {
     "id": 16671,
     "title": "【工具自荐】TwinPeek，在 240 帧录屏里找出挡住按钮的那一帧",
     "content": "我是 TwinPeek 的作者。为了测试视频抽样会漏掉什么，我做了两段 8 秒的合成商品页录屏。只有一帧不一样，错误提示挡住了“加入购物袋”按钮，约 33 毫秒后又消失了。\n\n[在浏览器里重跑实验](https://madebynight.github.io/twinpeek/one-frame/)。点击「在本机检查全部 240 帧」，页面会依次运行两种比较。快速扫描抽查 72 个时间点，没发现差异。逐帧检查 240 帧后，停在帧号 101（约 3.367 秒）。前后各走一帧就能核实。\n\n![TwinPeek 对照两段合成录屏，右边的错误提示挡住了按钮](https://raw.githubusercontent.com/MadebyNight/twinpeek/main/assets/one-frame.png)\n\n[项目和命令行用法](https://github.com/MadebyNight/twinpeek) · [下载原始样例](https://github.com/MadebyNight/twinpeek/releases/download/v1.2.0/TwinPeek-one-frame.zip)\n\n文件在本机处理。逐帧模式要求相同尺寸、相同恒定帧率、浏览器可解码的 SDR 视频。支持 CLI 和 MCP，源码按 MITNC-1.1 提供。\r\n",
@@ -430,373 +798,5 @@
     "created_at": "2026-12-30T13:31:05Z",
     "labels": [],
     "url": "https://github.com/ruanyf/weekly/issues/16617"
-  },
-  {
-    "id": 16616,
-    "title": "【作者自荐】ZYZHeartbeat v5.1.4：Windows 任务栏实时监控",
-    "content": "大家好，我是 ZYZHeartbeat 的作者，这是一次作者自荐投稿。\n\nZYZHeartbeat v5.1.4 是一款超低占用的 Windows x64 任务栏监控工具（原生 C++）：上下行网速、CPU/内存/显卡/功耗/帧率直接嵌进任务栏，悬停展开网速曲线、硬盘、设备电量与天气，全屏时可只保留帧率等单行指标。提供便携版 ZIP 与安装版 MSI，程序未签名，提供 SHA-256 校验清单；仓库公开提供源码，尚未为项目原创部分指定统一开源许可证，这一点也在仓库中明确说明。\n\n项目：https://github.com/youzhi1701/ZYZHeartbeat\n\n请按贵刊标准决定是否收录，不合适可直接关闭，感谢。",
-    "created_at": "2026-12-30T13:17:30Z",
-    "labels": [],
-    "url": "https://github.com/ruanyf/weekly/issues/16616"
-  },
-  {
-    "id": 16615,
-    "title": "【工具自荐】CardSheet：把扑克牌、单词卡排进 A4 打印纸，带共线裁切线，浏览器本地运行",
-    "content": "自己打印单词卡、桌游原型卡或名片时，难的是排版：Word 和 PPT 很难让每张卡尺寸精确，切出来大小不一。\n\nCardSheet 是一个网页工具：粘贴文字（正面 | 背面 | 标签 | 图标 | 份数），或导入 CSV / TSV / JSON，它按扑克牌（63.5×88.9 mm）、A7 单词卡、名片、方形贴纸等尺寸，把卡片排进 A4 或 US Letter，再打印、存成 PDF，或导出 300 DPI 图片。相邻卡片共用一条裁切线，用裁纸刀直着切：下图这页 8 张单词卡，8 刀切完。\n\n打开就用，不用注册，卡片内容只在浏览器本地处理，不上传。页面里有几套示例卡组，点一下就能看到排好的效果。\n\n免费版：单页正面拼版和裁切线，一直免费。Pro 一次买断 $9：多页批量导出、双面打印和背面偏移校准，以及 3D 立牌和卡盒。\n\n地址：https://963239327.github.io/craftleaf-studio/cardsheet/?ref=ruanyf\n\n<img src=\"https://raw.githubusercontent.com/963239327/craftleaf-studio/982beadfdc4ba975f8db0afa508a80d52679866f/docs/press/cardsheet-zh-1280x800.png\" alt=\"CardSheet 把 8 张单词卡排进一页横版 A4，四周带裁切标记\" width=\"600\">\n\n声明：我是开发者，本次为自荐；这段介绍在 AI 助手帮助下写成，开发中也用了 AI 编程助手。\n",
-    "created_at": "2026-12-30T13:14:41Z",
-    "labels": [],
-    "url": "https://github.com/ruanyf/weekly/issues/16615"
-  },
-  {
-    "id": 16614,
-    "title": "[工具自荐] 星轨，粘贴 README 生成无水印项目封面",
-    "content": "给新项目做发布图时，仓库封面、网页分享图和竖版海报的比例各不相同。我做了一个[免费的封面生成器](https://yiyangzai.cn/studio/cover/)，同一份文案可以直接切换这三种尺寸。\n\n点击「粘贴介绍 / README」，粘贴开头几段。工具会从一级标题和正文里提取项目名、主标题和简介。可以手动修改，选好背景后下载无水印 PNG。无需注册，文案只在浏览器里处理。\n\n可以用这两行试试：\n\n```md\n# 漫游手记\n把远方，写进日常。用地图串起照片和文字，把走过的路装进一本旅行手记。\n```\n\n封面生成和下载全部免费。如果还需要项目主页，可以沿用这份文案[在线试做官网](https://yiyangzai.cn/studio/)，预览和保存草稿免费。将这款山景官网导出为单文件 HTML 需要购买电脑离线版，一次性 US$5.49。\r\n",
-    "created_at": "2026-12-30T12:39:46Z",
-    "labels": [],
-    "url": "https://github.com/ruanyf/weekly/issues/16614"
-  },
-  {
-    "id": 16613,
-    "title": "自荐开源项目：Omni-Flow — 全链路 Rust 多模态大模型推理与分布式 KV Cache 共享框架",
-    "content": "### 项目名称\nOmni-Flow\n\n### 项目地址\nhttps://github.com/meituan-longcat/omni-flow\n\n### 论文地址\nhttps://arxiv.org/pdf/2606.31093\n\n### 项目简介\n面向大规模生产部署的全链路 Rust 多模态大模型推理与分布式 KV Cache 共享框架（Apache-2.0，一套代码同时支持 NVIDIA GPU 与昇腾 910B NPU），刚发布 v0.4.0（50 万+ 行原生 Rust 重构）。\n\n针对现代复合多模态模型（统一理解生成 BAGEL、全双工流式 Qwen3-Omni、图文交错环路模型、世界模型与机器人 VLA）的编排僵化与存算耦合痛点，Omni-Flow 将系统解耦为三个由框架持有的平面：\n- **Control Flow**：9–18 行声明式 Python DSL 编排动态分支、变长聚合与跨阶段环路；支持不停服 P↔D 角色热切与全链路异常统一回收。\n- **Data Flow**：存算分离全局状态平面，统一管理显存/内存/NVMe SSD/冷存四级全局 KV 池（8K–32K 逻辑大页压缩元数据 64×–256×）、临时张量 LRU 池与同卡跨进程零拷贝权重共享；跨机异构切分（TP 2→1 / 1→2）RDMA 端到端带宽达原生 PD 的 5.0×–11.4×。\n- **Compute Flow**：底座复用 SGLang 算子与连续批处理，框架核心零模型分支，已内置 22 个热门开源模型示例（含 DeepSeek-V4.1-Flash、Qwen4、Qwen3-Omni、BAGEL、HunyuanImage-3、MiniCPM-o 4.5、Cosmos3、OpenVLA 等），零外部中心化依赖（无需 etcd / NATS / 独立 Router），自带 WebUI 运维台。\n\n### 核心实测数据（H20-3e）\n- **近零解耦开销**：DeepSeek-V2-Lite 保留原生 SGLang 97.3%–99.8% 吞吐；\n- **Qwen3-Omni 流式**：闭环语音吞吐超同等流式 SGLang-Omni +22.1%（vLLM-Omni 3.66×），无缓存图文吞吐 +43.6%、TTFA p95 -38.2%；\n- **BAGEL**：并发理解吞吐超 vLLM-Omni +14.2%，同卡权重共享释放 25.4 GiB 显存、长上下文 TTFT p95 -30.8%；\n- **OpenVLA-7B**：高并发吞吐达官方串行实现 3.85×。",
-    "created_at": "2026-12-30T12:26:07Z",
-    "labels": [],
-    "url": "https://github.com/ruanyf/weekly/issues/16613"
-  },
-  {
-    "id": 16612,
-    "title": "【资源自荐】用一个 Godot 宝箱示例，看清 3D 模型何时切换细节层级",
-    "content": "我们是 Quady3D AI 团队，想分享一份可以直接运行的 [Godot 4 示例工程](https://quady3d.com/tools/lod-generator)。适合想弄清楚游戏里的模型减面和细节层级（LOD）如何配合的开发者。\n\n同一个猫咪宝箱有三个版本，分别是 **5,443、2,721 和 1,819 个三角面**。如果把远处的宝箱和近处的宝箱直接对比，很难判断轮廓的变化是因为换了网格，还是因为镜头拉远了。\n\n建议先比较网格，再测试距离。\n\n1. 在页面的 **Three levels of one game prop** 区域，逐个打开三个模型，保持相同视角，观察猫耳尖、锁扣和箱盖边缘。\n2. 点击 **Download the Godot LOD project (ZIP)**，解压后用 Godot 4 导入并运行，按 1、2、3 切换观察距离。看看刚才发现的差异，在实际游戏视角下是否仍然明显。\n\n我们在 Godot 4.7.2 里分别检查了 5.9 米和 6.1 米、11.9 米和 12.1 米的画面，确认这个示例会在 6 米和 12 米附近切换网格。换了物体尺寸、镜头视野或分辨率，适合的切换距离也会变。三角面数本身不能说明帧率提升了多少。\n\n示例工程和三份 GLB 可以免费下载，无需运行 AI 生成。Quady3D AI 也提供付费生成功能。",
-    "created_at": "2026-12-30T12:12:23Z",
-    "labels": [],
-    "url": "https://github.com/ruanyf/weekly/issues/16612"
-  },
-  {
-    "id": 16611,
-    "title": "【开源自荐】SkyVox：不用 ChatGPT 账号的国产大模型 AI 桌面智能体（Skydive 开源替代）",
-    "content": "项目地址：https://github.com/crx1314/skyvox\n\n我是作者。SkyVox 是一个开源的 AI 桌面智能体，OpenAI Skydive 的开源替代：说一句话或打一行字，它就能看屏幕、点按钮、打字、打开应用，替你操控电脑。\n\n**为什么做它**\n\nOpenAI 的 Skydive 需要 ChatGPT 账号，对国内用户门槛不低；上游开源项目 Opensky（MIT）默认只面向海外厂商。SkyVox 在 Opensky 0.9.21 基础上改名、整合，让没有 GPT 账号的人也能用国产模型体验 Skydive 式的电脑操控。\n\n**特点**\n\n- 19 家国产大模型一键预设：智谱 GLM / DeepSeek / Kimi / 通义千问 / 豆包 / MiniMax / 硅基流动 / 阶跃 / 混元 / 星火 / 百川 / 魔搭 / 千帆 / 天翼 / Gitee AI 等\n- 订阅账号也能登录：Kimi Code、通义千问 Qwen 订阅走 OAuth 设备码，API Key 和 ChatGPT 账号同样支持\n- 思考强度默认最低，响应更快：`glm-5.3-flash` 单步约 6–9 秒降到 1.7–2.2 秒，设置页可调\n- 26 个国产模型实测（对话 / 看图 / 操控电脑），11 个三项全过，结果写在 `docs/COMPATIBILITY.md`\n- 支持本地模型：Qwen3-VL 2B 看屏 + Whisper 语音，Ollama / LM Studio / vLLM / 任意 OpenAI 兼容端点\n- 底架：Opensky 0.9.21（MIT）+ Electron + Tesseract.js + whisper.cpp + llama.cpp 等，已在 README「底架与致谢」、NOTICE、LICENSE 中标注\n\n**适合谁**\n\n没有 ChatGPT 账号、手头有国产模型 API Key 或订阅，想让 AI 直接帮自己操作电脑的人。\n\n欢迎试用、提 issue 或分享实测模型。",
-    "created_at": "2026-12-30T12:08:55Z",
-    "labels": [],
-    "url": "https://github.com/ruanyf/weekly/issues/16611"
-  },
-  {
-    "id": 16609,
-    "title": "【工具自荐】一条能用的 AI 视频到底多少钱？用 Python 算出换模型的临界点",
-    "content": "同一个 5 秒商品镜头，两个模型分别报 0.19 和 0.39 美元。都试十次，贵的那个要有几条能用，才值得换？\n\n[查看单文件 Python 脚本和测试](https://gist.github.com/1747793412/cd59cc0e93ac47c29a106c5ee28924d6#file-shot-py) · [APIHot 公开价目表](https://apihot.ai/zh/pricing)\n\n算法很简单。把重试的费用也算进这批镜头的结算总额，除以验收通过的条数。如果一条都没通过，就单独记为零条可用。\n\n| 同一提示词，720P，5 秒 | 10 次生成费估算 | 假设通过 | 每条可用镜头 |\n| --- | ---: | ---: | ---: |\n| Seedance 2.0 Mini | $1.8525 | 4 条 | $0.4631 |\n| Seedance 2.6 Flash | $3.8570 | 8 条 | $0.4821 |\n| Seedance 2.6 Flash | $3.8570 | 9 条 | $0.4286 |\n\n在这个例子里，**Flash 要通过 9 条才更省钱**。单价取自 2026 年 12 月 30 日黄金档文生视频价格，无参考视频。通过数是假设，没跑付费评测。\n\n复算只需保存 `shot.py`，用 Python 3.9 或更新版本执行这两条命令。它们只读公开报价，无需注册或 API Key。\n\n```sh\npython3 shot.py --seconds 5 --attempts 10 --kept 4\npython3 shot.py --seconds 5 --attempts 10 --kept 9\n```\n\n也可以拿自己的镜头做盲测。比如让镜头向右平移，拍一只放在木桌上的蓝杯子。先约定杯子不能动、白边不能断、杯把不能出画，再隐藏模型名逐条验收。实际扣费按账单核对。\n\n我参与 APIHot 推广，代码和说明有 AI 辅助。试算免费，另行生成视频会消耗余额。示例页中的可选试用链接可能产生佣金，本帖未放返佣链接。",
-    "created_at": "2026-12-30T12:07:39Z",
-    "labels": [],
-    "url": "https://github.com/ruanyf/weekly/issues/16609"
-  },
-  {
-    "id": 16608,
-    "title": "【开源自荐】via54Download：零依赖 Python 下载引擎，附带 9 工具 MCP 服务 | 项目地址：https://github.com/veawho/via54Download",
-    "content": "项目地址：https://github.com/veawho/via54Download\n\n我是作者。via54Download 是一个零依赖的 Python 下载引擎，同时对外提供一个 MCP 服务，让 Claude、Cursor、VS Code 这类客户端可以直接驱动下载任务。\n\n**它解决什么问题**\n\nAgent 要做下载相关的事情时，通常得让用户额外装 aria2、yt-dlp、transmission 一整套。这个项目把这件事收进一个纯标准库的包：`pip install via54download`，不拖任何第三方依赖，也不需要外部守护进程。\n\n**功能**\n\n- 多协议统一任务队列：HTTP、metalink、torrent、magnet、eD2K 走同一套任务状态机\n- 先探测 Range 支持再决定分片策略，支持断点续传\n- 任务级持久化，进程重启后队列可以恢复\n- MCP stdio 控制面，9 个工具覆盖建任务、查进度、暂停恢复、取消、探测源信息\n\n**分发渠道**\n\n- PyPI：`pip install via54download`\n- 官方 MCP Registry：`io.github.veawho/via54download`\n- 容器镜像：`ghcr.io/veawho/via54download:latest`\n- Glama 评测 A 级，质量分 4.7 / 5\n- MIT 为主，可选用商业授权\n\n**适合谁**\n\n需要在 Agent 工作流里做批量下载的开发者，以及不想为了一个下载需求引入一整套外部工具链的场景。\n\n代码结构、测试和安装说明都在仓库里，欢迎提 issue。\n",
-    "created_at": "2026-12-30T12:04:31Z",
-    "labels": [],
-    "url": "https://github.com/ruanyf/weekly/issues/16608"
-  },
-  {
-    "id": 16607,
-    "title": "【工具自荐】清简对账簿，离线比对两张 CSV，找出缺单、重复单和金额差异",
-    "content": "同一笔 29.90 元的订单，店铺表里有两行，结算表里只有一行。是少结了 29.90 元，还是店铺多导出了一行？\n\n我做了个[清简对账簿](https://github.com/jcyLite/order-check-cn)，先把这类重复单标出来。两边各有一行才算差额，缺单也会标明缺在哪张表。\n\n下载 `order-check.html`，用 Chrome 打开就能离线对账，数据不用上传。可以先试试仓库里的两张虚构样表，上面那笔就是 `004`。\n\n两份 UTF-8 CSV 都要有 `order_id` 和 `amount` 两列，每份最多 1 万行、5 MB。工具免费，开发时用了 AI 辅助，项目页另有可选的付费表头适配服务。",
-    "created_at": "2026-12-30T11:59:09Z",
-    "labels": [],
-    "url": "https://github.com/ruanyf/weekly/issues/16607"
-  },
-  {
-    "id": 16606,
-    "title": "【开源自荐】Somebody：给 iOS 模拟器填充照片、通讯录和日历数据",
-    "content": "项目地址：https://github.com/ivan-magda/somebody\n\n我是作者，不会中文，下面的介绍是用 AI 翻译的，英文原文附在最后。\n\nSomebody 是一个命令行工具，用来创建带有照片、通讯录、日历和提醒事项的 iOS 模拟器，方便用接近真实的数据测试 App。\n\n![示例人物 Vanya 的照片、日历、通讯录和提醒事项](https://raw.githubusercontent.com/ivan-magda/somebody/main/.github/demos/vanya-light.jpg)\n\n新建的模拟器几乎是空的，测试数据常常要手动添加。装好仓库里的 skill 后，可以直接告诉 Claude Code 或 Codex 需要什么样的用户，比如一位来自首尔的旅行摄影师。它会写好人物资料，再用 Somebody 生成对应的模拟器。\n\n也可以先试试自带的示例人物 Vanya。他住在俄罗斯远东，数据是俄文的：\n\n```sh\nbrew install ivan-magda/tap/somebody\nsomebody install vanya\n```\n\n环境要求：Apple 芯片的 Mac，macOS 26 及以上，Xcode，iOS 26 及以上的模拟器运行时。采用 MIT 许可证。\n\n---\n\n**English original**\n\nSomebody is a command-line tool that creates iOS simulators with photos, contacts, calendar events and reminders, so you can test your app with realistic data.\n\nA new simulator is almost empty, and you often have to add test data by hand. Once you install the skill from the repository, you can tell Claude Code or Codex what kind of user you need, like a travel photographer from Seoul. It writes the profile and uses Somebody to set up the simulator.\n\nYou can also start with Vanya, the built-in example. He lives in the Russian Far East, and his data is in Russian.\n\nYou'll need an Apple Silicon Mac with macOS 26 or later, Xcode and an iOS 26 or later simulator runtime. MIT license.",
-    "created_at": "2026-12-30T11:51:36Z",
-    "labels": [],
-    "url": "https://github.com/ruanyf/weekly/issues/16606"
-  },
-  {
-    "id": 16605,
-    "title": "【开源自荐】MyPi：轻量低内存、多端共享的 Rust 编码代理（Coding Agent）",
-    "content": "<img width=\"2879\" height=\"1797\" alt=\"Screenshot_20261230_190002\" src=\"https://github.com/user-attachments/assets/b543de91-a451-4c11-bd27-a162df60c978\" />\n\n<img width=\"1600\" height=\"1020\" alt=\"mypi-bench\" src=\"https://github.com/user-attachments/assets/e8a6f486-853b-449f-9e47-f11c93b229e3\" />\n\n项目地址：https://github.com/yanyjb1/MyPi\n多平台性能报告：https://github.com/yanyjb1/MyPi/blob/bench/BENCHMARK.md\n\nMyPi 是一个单二进制打包的 Rust 编码代理（Apache-2.0），包含后台会话服务、原生终端界面（TUI）、HTTP/WebSocket 桥接层和 100% 原生零框架 WebUI，支持 Linux / Windows / macOS。\n\n主要特性：\n- 极致轻量：全同步运行时（零 tokio），单二进制体积 < 30 MiB，默认仅 14 个直接依赖（自写 HTTP 与轻量词法高亮，不用 ureq 和 syntect）。Linux x86_64 下 TUI 平均 RSS 10.8 MB（musl 静态版 7.6 MB），热启动 8.59 ms，全平台空闲 CPU 均为 0.00%。\n- 多端共享同一个后台：终端 TUI、浏览器 WebUI、Telegram、微信和自动化监工脚本共享同一个后台服务与 SQLite 数据库，多开并发毫无压力。\n- 真分支回退与零拷贝历史：回退与压缩共享底层不可变数据块，可在历史树中自由分叉、对比与穿梭，并支持导入 DeepSeek 网页端多分支对话。\n- 面向代码的工具链：read / grep / splice / write 协同（先读后改、批内事务），内置 18 种语言的轻量静态解析与高亮，以及高度可定制的 shell 命令审批。\n- 可控有头浏览器：通过 BiDi / CDP 接入本地浏览器，复用真实登录态，遇到验证码可由真人接手，内置 29 套站点提纯规则把网页压成干净 Markdown。\n- 多智能体编排（实验性）：通过 YAML 定义角色、并发数、状态机和无痕探针（`mypi conduct`），自带网页观战台与断点续跑。\n- 免重编定制：WebUI 为原生 HTML/CSS/JS，改完刷新即生效；内置 `diy-mypi` Skill，直接对代理说话就能改主题、配色、Profile 和重试策略。",
-    "created_at": "2026-12-30T11:43:03Z",
-    "labels": [],
-    "url": "https://github.com/ruanyf/weekly/issues/16605"
-  },
-  {
-    "id": 16604,
-    "title": "【开源自荐】AssetTrail，在浏览器里检查 GitHub Pages 部署路径与缺失资源",
-    "content": "项目自荐。AssetTrail 是一个在浏览器本地检查网页构建包的开源工具。\n\n例如，GitHub Pages 的仓库从 `atlas` 改名为 `renamed` 后，首页能打开，脚本和样式却仍从 `/atlas/assets/` 加载，结果是白屏或样式丢失。[打开中文示例](https://xming5432-collab.github.io/assettrail/?demo=pages&lang=zh)，可对照浏览器将请求的地址和构建包里文件所在的地址。点击「切回 /atlas/」，同一份构建包的两处错误就会消失。\n\n检查自己的项目时，选择发布目录，拖入 ZIP 或选择 `dist` 文件夹。文件留在本机，工具不会执行项目脚本。还可以从 JS 追踪到 glTF 模型缺失的缓冲文件。运行时动态拼接的路径仍需要在浏览器里验证。\n\n[源码与离线版](https://github.com/xming5432-collab/assettrail) · [Vite 部署排查指南](https://github.com/xming5432-collab/assettrail/blob/main/docs/github-pages.zh-CN.md)\n\n项目采用 MIT 许可证，由本账号维护，开发和投稿文案均使用了 AI 辅助。\n",
-    "created_at": "2026-12-30T11:39:17Z",
-    "labels": [],
-    "url": "https://github.com/ruanyf/weekly/issues/16604"
-  },
-  {
-    "id": 16603,
-    "title": "【工具自荐】CutFence，检查一条视频有没有改错地方",
-    "content": "[CutFence](https://github.com/yj9461947-web/cutfence) 是我维护的开源视频对比工具，适合改价格、换字幕、更新角标这类只动局部的返工。\n\n[在线示例](https://yj9461947-web.github.io/cutfence/) 里有一条 8 秒的模拟香水广告。要求只有一项，把 48 美元改成 38 美元。新版价格对了，第 2 秒的香水却变成了蓝色。到第 5.5 秒，左边的品名有两个字母调换了位置，只持续一秒。\n\n![两版广告对照。左下角绿框允许改价，右侧红框标出了香水变色](https://raw.githubusercontent.com/yj9461947-web/cutfence/v0.3.1/docs/compare.png)\n\n用的时候，给允许修改的区域画个框，选好起止时间。工具会标出框外的变化。要是连价格都忘了改，也可以给框内设置最少变化像素数。点开结果，同步放大两版画面，写下修改意见，就能导出一条对齐修改版的 SRT 字幕轨给剪辑师。\n\n浏览器在本地抽样比对，视频不用上传。品名和价格是否正确仍需人眼判断，短暂的闪帧可能漏掉。对时间轴一致的两版素材，也可以用 [命令行](https://github.com/yj9461947-web/cutfence/blob/v0.3.1/README.zh-CN.md#给开发者) 配合 FFmpeg 逐帧检查。项目采用 MIT 许可。",
-    "created_at": "2026-12-30T11:31:19Z",
-    "labels": [],
-    "url": "https://github.com/ruanyf/weekly/issues/16603"
-  },
-  {
-    "id": 16602,
-    "title": "【开源自荐】Paper AutoTranslate：基于开放标准的自托管学术论文自动翻译平台（OPDS/热文件夹/WebDAV/Zotero，带公式与图表 QA 门禁）",
-    "content": "大家好，自荐一个我自己用了两三个月、在数百篇真实论文上打磨出来的自托管学术 PDF 翻译系统：**Paper AutoTranslate**（`AGPL-3.0-only` 开源）。\n\n- **GitHub 仓库**：https://github.com/superjackche/paper-autotranslate\n- **最新 Release**：https://github.com/superjackche/paper-autotranslate/releases/tag/v1.1.0\n\n### 它解决什么痛点？\n现有论文翻译工具大多需要电脑开着手动逐篇触发，且偶发公式损坏、数字/单位丢失、括号错配或语义反转时往往静默输出坏 PDF。Paper AutoTranslate 基于 `PaperLocale 0.8.20` + `BabelDOC 0.8.1` 封装了一套 7×24 后台流水线：\n\n1. **开放标准接入，不绑定单一阅读器**：支持热文件夹（`inbox/` → `outbox/`）、**OPDS 1.2 书目订阅**（KOReader / Readest / Calibre 原生订阅）、通用 RFC 4918 WebDAV、REST API + HMAC Webhook + CSL-JSON，以及可选的 Zotero 7+ 自动回挂与预取插件。\n2. **默认接入免费官方学术翻译 API**：默认配置并推荐 B 站开源的 [`bilibili/Index-Translate`](https://github.com/bilibili/Index-Translate)（`Index-Translate-35B-A3B`），开箱免 Key 即可体验，同时也完全兼容 DeepSeek / OpenAI / Ollama / vLLM 等任意 OpenAI 兼容接口。\n3. **确定性科学保真 QA 门禁 + 批量语义终审**：逐段核验公式、数字、单位、参考文献、矢量图与字体，拦截到异常段落会自动送入 LLM 审校修复回路，并支持批量语义与术语终审，避免指标方向译反或跨段术语漂移。\n4. **扫描件 OCR 解耦**：纯文字页不走 OCR，扫描页可按需启用异步 `ocr-gateway`（PaddleOCR-VL / PP-OCRv6）。\n\n### 真实效果（无后期修图）\n以下为系统对经典论文 *Attention Is All You Need*（15 页 / 99 段）的真实端到端输出效果（`qa_status: passed`；遵循保守保真策略，矢量图与数据表保留原样）：\n\n![Page 3 Architecture & Inline Math](https://raw.githubusercontent.com/superjackche/paper-autotranslate/main/docs/assets/attention-p3-architecture.png)\n![Page 4 Inline Fractions & Display Equations](https://raw.githubusercontent.com/superjackche/paper-autotranslate/main/docs/assets/attention-p4-formulas.png)\n![Page 6 Table 1 & Positional Encoding](https://raw.githubusercontent.com/superjackche/paper-autotranslate/main/docs/assets/attention-p6-table1.png)",
-    "created_at": "2026-12-30T11:17:39Z",
-    "labels": [],
-    "url": "https://github.com/ruanyf/weekly/issues/16602"
-  },
-  {
-    "id": 16601,
-    "title": "【工具自荐】Probe：Rust + GPUI 写的原生 API 客户端，附带命令行版本",
-    "content": "阮老师好，自荐一个我做的开源 API 客户端 Probe（Apache-2.0）。\n\n用 Rust 和 GPUI 写，不用 Electron 也不用 WebView，支持 macOS、Windows、Linux。不需要注册账号，数据都是本地的 OpenCollection YAML 文件，可以直接放进 Git。\n\n主要功能：\n- HTTP、GraphQL、WebSocket 请求\n- 环境变量、Basic / Bearer / API Key 认证、客户端证书（mTLS）\n- 可以导入 Postman、Yaak 集合和 cURL\n- 响应断言\n- 同一套代码的命令行版本 probe，输出带版本号的 JSON，方便 CI 和 AI 编程工具调用\n\n开发过程中大量使用了 AI 编程工具。\n\n![Probe 截图](https://raw.githubusercontent.com/crizant/probe/main/docs/assets/screenshot.png)\n\n- 仓库：https://github.com/crizant/probe\n- 官网：https://rusty-probe.pages.dev/\n- 下载：https://github.com/crizant/probe/releases",
-    "created_at": "2026-12-30T10:58:24Z",
-    "labels": [],
-    "url": "https://github.com/ruanyf/weekly/issues/16601"
-  },
-  {
-    "id": 16600,
-    "title": "Rosetta (Android Subsystem for Linux)：免 Root、免 ADB、不受幻影进程杀手限制的安卓 Linux 容器与桌面子系统",
-    "content": "- **项目地址**：https://github.com/Android-Subsystem-for-Linux/rosetta\n- **中文文档**：https://github.com/Android-Subsystem-for-Linux/rosetta/blob/main/README.zh-CN.md\n\n![Rosetta Banner](https://raw.githubusercontent.com/Android-Subsystem-for-Linux/rosetta/main/docs/assets/rosetta.webp)\n\n**Rosetta (Android Subsystem for Linux)** 是一个面向普通安卓设备（Android 10+，`minSdk 29` / `targetSdk 37`，原生兼容 **4 KiB 与 16 KiB 宿主页内核**）的开源 Linux 容器与桌面子系统。它把完整 Docker Engine（内置 `dockerd` + `containerd` + BuildKit 与独立 `:webui` 管理面板）、gVisor 用户态内核和自研单层 Rust 动态二进制翻译器（DBT `shim`）封装进单个标准安卓应用，无需 Root、无需 ADB、无需 Shizuku、无需 KVM。\n\n### 核心特点\n\n1. **不受 Android 12+ 幻影进程杀手限制，免开发者选项「解除限制子进程」**\n   不同于 Termux / Winlator / DroidDesk / `proot` 依赖 `fork()`/`execve()` 拉起不受管子进程（容易触发 `max_phantom_processes = 32` 被系统 `SIGKILL`，或被迫关闭子进程限制、退回 `targetSdk ≤ 28`），Rosetta 将全部工作负载运行在 512 槽位 AMS 托管的 Android `Service` 进程池中，并由单层 Rust DBT 在内存直接执行 guest ELF，规避 Android 10+ SELinux W^X 限制，同时满足现代 `targetSdk 37` 合规要求。\n2. **原生双兼容 4 KiB 与 16 KiB 宿主页内核**\n   在 16 KiB Android 内核设备上，通过三层[子页虚拟化](https://github.com/Android-Subsystem-for-Linux/rosetta/blob/main/docs/subsystems/execution/subpage-virtualization.md)（Sentry/gVisor 相位对齐 → Executor 624 MiB 平坦 4 KiB PTE + 128 MiB `AliasPool` → DBT 局部 Soft-MMU 与块首 Fast/Slow Split）透明运行标准 4 KiB Linux 与 Wine 程序，`Uniform` 页保持原生直映速度。\n3. **完整 Docker 生态 + 多架构与原生 ARM64 Wine**\n   支持在手机上原生运行标准 OCI/Docker 镜像，集成同进程 `decorfs` v3（256 桶 + `Exclusive` VFS 缓存）与 APK 内直映 16 KiB 无压缩 EROFS，也提供跨平台 Cosmopolitan Fat APE CLI 用于电脑侧 `docker --context asl` 远程控制；通过 Rust DBT + Box64/Box32 运行 ARM64 / x86 / x86_64 Linux 应用，并为原生 ARM64 Wine 10/11 提供 `asl.xtajit64.dll` / `asl.xtajit.dll` 与 Linux `/dev/ntsync`，避免双重翻译（含 16 KiB 内核与 Wine 11.16 图形 E2E 验收）。\n4. **接近原生的图形性能、三大内置 Vulkan 驱动分包与未修改 Wayland 桌面**\n   通过虚拟 DRM/KMS（`/dev/dri/card0`）与 SurfaceFlinger 直接扫描输出，可运行未修改的 Phosh、Plasma Mobile (KWin 6) 和 GNOME Shell 48.7，内置 **Turnip / PanVK / RADV** 3 个纯原生 Vulkan 驱动分包（APK 内直映零落盘），支持 Vulkan 1.1–1.4 与 GLES 3.2。真机实测（Redmi 22101317C，Snapdragon 4 Gen 1 / Adreno 619，`rosetta-release.apk`）：GFXBench 5.0 Aztec Ruins 达 **99.3%** 原生性能、`vkmark` 达 **99.0%**；双核 Cortex-A78（release 独立 Hosted）ARM64 SciMark2 达 **96.2%** 原生，x86_64 CoreMark 比原版 Box64 快 **1.34×**。\n5. **全公开 Android SDK 硬件虚拟化与端侧 NPU 推理**\n   零 Root、零 `@hide` 反射透传摄像头（`/dev/video0..N`）、USB（零中转 `usbdevfs`）、蓝牙（BlueZ LGPL `hci0`）、硬件编解码（V4L2 / VA-API，1080p60 硬解 171 FPS / 硬编 52 FPS）、低延迟音频（PulseAudio + Oboe AAudio MMAP Exclusive，25.9 ms）、每容器 TEE 加密虚拟 TPM 2.0，以及兼容 KServe v2 / NVIDIA Triton 的宿主 NPU 推理服务（ONNX Runtime / NNAPI / Qualcomm QNN HTP / MediaTek NeuroPilot）。\n\n![架构总览](https://raw.githubusercontent.com/Android-Subsystem-for-Linux/rosetta/main/docs/assets/architecture-zh.svg)\n\n![桌面与 GPU 实测](https://raw.githubusercontent.com/Android-Subsystem-for-Linux/rosetta/main/docs/assets/showcase/desktop-gpu.webp)\n\n### 说明与限制\n\n- **开源协议**：AGPL-3.0（附针对闭源厂商 NPU/GPU 运行时的 §7 链接例外）。\n- **设备与构建**：原生支持 **4 KiB 与 16 KiB** 宿主页 arm64 Android 10+ 设备（暂不支持 64 KiB 宿主页）；目前暂未发布预编译 Release APK，需通过 Bazel 9 从源码构建。",
-    "created_at": "2026-12-30T10:54:48Z",
-    "labels": [],
-    "url": "https://github.com/ruanyf/weekly/issues/16600"
-  },
-  {
-    "id": 16599,
-    "title": "自荐：AI2Word — 纯 Python 零依赖将 DeepSeek/ChatGPT 的 Markdown+LaTeX 离线转为 Word 原生可编辑 OMML 公式",
-    "content": "1. **项目名称**：AI2Word 排版助手（ai2word-box）\n\n2. **项目地址**：https://github.com/zyhc-dev/ai2word-box\n\n3. **开源协议**：MIT License\n\n4. **项目简介**：\n\n   平时把 DeepSeek、ChatGPT、Gemini 等大模型生成的 Markdown 数学公式和表格直接复制到 Word 里，经常出现 `$...$` 乱码或格式塌陷，而传统方案需要安装体积庞大的 Pandoc 与 LaTeX 发行版，或者依赖在线网站上传论文存在隐私风险。\n\n   AI2Word 是一个纯 Python 实现的本地离线排版工具（同时提供 PySide6 桌面端与 CLI），基于 `latex2mathml` + `lxml` 直接将行内/块级 LaTeX 转为 Word 原生可编辑的 OMML 公式（`<m:oMath>`，双击可修改，非模糊截图），内置高校学术三线表、机关公文、商务汇报 3 套国内高频样式模板，支持多文件批量拖拽转换，全程断网不上传任何文档。\n\n5. **界面与转换预览**：\n\n   ![AI2Word 主界面](https://raw.githubusercontent.com/zyhc-dev/ai2word-box/main/docs/assets/gui_main_preview.png)",
-    "created_at": "2026-12-30T10:36:22Z",
-    "labels": [],
-    "url": "https://github.com/ruanyf/weekly/issues/16599"
-  },
-  {
-    "id": 16598,
-    "title": "【开源自荐】MimicNow：用一张游戏显卡，15 分钟训练人形机器人",
-    "content": "MimicNow 是 UC Berkeley 团队开源的人形机器人运动控制框架。\n\n只需一张 RTX 5090，15 分钟即可从零训练一个控制器，在仿真中实现 129,514 个动作的零失败追踪，相比之前的方法节省约 78 倍 GPU 计算时间。目前已有社区用户在 MacBook 和 8 年前的显卡上成功复现。\n\n[https://github.com/wangyenjen/MimicNow](https://github.com/wangyenjen/MimicNow)\n\n<img width=\"2400\" height=\"1127\" alt=\"image\" src=\"https://github.com/user-attachments/assets/ca8bc128-3a1e-4ae9-81f1-630991103c03\" />",
-    "created_at": "2026-12-30T10:16:54Z",
-    "labels": [],
-    "url": "https://github.com/ruanyf/weekly/issues/16598"
-  },
-  {
-    "id": 16597,
-    "title": "MarkSnip：浏览器里的在线截图编辑器",
-    "content": "推荐一个在线截图编辑工具 MarkSnip。\n\n写文档、提 bug 或整理产品说明时，截图常常要加箭头和步骤编号，还要把邮箱、API key 这类敏感信息挡住，再配一个干净的窗口边框。MarkSnip 可以在浏览器里做这些：粘贴截图后标注箭头和编号步骤，在本地自动识别并遮盖邮箱和密钥，也可以加上 macOS 风格的窗口框和渐变背景，然后复制或导出 PNG。处理在本地完成，不用上传，也不用注册。\n\n网址：https://marksnip.com/?utm_source=ruanyf_weekly&utm_medium=referral&utm_campaign=cold_start&utm_content=bl_2d16e6ce-257\n\n![MarkSnip 在线截图编辑器](https://marksnip.com/og-image.png)",
-    "created_at": "2026-12-30T10:16:02Z",
-    "labels": [],
-    "url": "https://github.com/ruanyf/weekly/issues/16597"
-  },
-  {
-    "id": 16596,
-    "title": "【开源自荐】NazoState：1700 万 OPS 的 Rust KV 数据库",
-    "content": "## 项目介绍\n\nNazoState 是一个采用 Apache-2.0 协议开源的高性能 Rust KV 数据库，支持独立服务与嵌入式两种使用方式，兼容 RESP2/RESP3 协议，可使用现有 Redis 客户端访问。\n\n## 架构特点\n\n- **统一存储核心**：网络服务、嵌入式 API 和跨语言绑定共享同一套存储引擎。\n- **跨平台与跨语言**：已支持 Rust 和 WebAssembly，Flutter/Dart 支持正在开发，未来计划覆盖更多主流编程语言。\n- **原生持久化**：采用二进制 WAL，支持纯内存及不同持久化策略。\n- **模块化数据能力**：支持常用 Redis 数据结构、事务、Pub/Sub、复制、Cluster、可选 Lua 脚本，以及 JSON、全文检索、向量检索、时间序列和概率数据结构。\n\n## 性能\n\nNazoState 以帕累托支配为优化目标，同时追求更高吞吐量、更低尾延迟、更低 CPU 和内存消耗。\n\n在 v0.2.3 公开基准的常用纯内存 RESP2 工作负载综合结果中，以吞吐量和 P99 为双指标，NazoState 对 Redis、Valkey、Dragonfly、Garnet、Kevy 和 KeyDB 实现了帕累托支配。KiviDB 在部分尾延迟场景中仍具有优势。\n\n部分纯内存性能数据（万 OPS）：\n\n| 指令 | NazoState | KiviDB | Redis |\n|---|---:|---:|---:|\n| GET | 1702 | 1668 | 362 |\n| SET | 1590 | 1549 | 287 |\n\nNazoState 持久化模式下的 SET 吞吐量：\n\n- Everysec：1121 万 OPS（发布后确认，不等待 OS 写入完成，崩溃时可能丢失已确认写入）。\n- Always：438 万 OPS（同步持久化）。\n\n测试环境：AMD EPYC 9255 裸金属、服务端 16 vCPU、客户端 24 vCPU、64 B value、Pipeline 16。以上为特定测试场景的结果，不代表全场景领先。\n\n## 相关链接\n\n- [GitHub 源码](https://github.com/nazozero/nazo-state)\n- [交互式性能基准与帕累托分析](https://nazozero.github.io/benchmarks/resp/)\n- [正确性测试报告](https://nazozero.github.io/benchmarks/correctness/)\n- [开源基准测试工具](https://github.com/nazozero/benchmarks)\n\n项目目前处于 0.x 阶段，欢迎独立复现、技术讨论与贡献。",
-    "created_at": "2026-12-30T09:37:38Z",
-    "labels": [],
-    "url": "https://github.com/ruanyf/weekly/issues/16596"
-  },
-  {
-    "id": 16595,
-    "title": "【工具自荐】成序 Ordine，把脚本和 AI Agent 编排在同一条流水线里",
-    "content": "大家好，我们在做一个 MIT 开源的任务编排工具 [成序 Ordine](https://ordine.ai/)，想向周刊读者推荐。\n\n以代码审查为例，格式、类型这些有明确规则的检查可以交给脚本，变更里有哪些逻辑风险则可以交给 AI Agent。Ordine 允许把这些步骤画成一张有向无环图，定义每一步的输入和依赖关系。下次换一份代码，就可以复用这条流水线，并在任务记录里查看执行结果。\n\n项目目前是预览版，可以在本地部署。也提供了 stdio MCP 服务，可接入 Codex CLI、Claude Code 和 OpenCode。\n\n- [中文流水线说明及节点示例](https://docs.ordine.ai/zh/guide/pipelines.html)\n- [本地安装说明](https://docs.ordine.ai/zh/guide/quick-start.html)\n- [GitHub 源码](https://github.com/forge-town/ordine)",
-    "created_at": "2026-12-30T09:37:18Z",
-    "labels": [],
-    "url": "https://github.com/ruanyf/weekly/issues/16595"
-  },
-  {
-    "id": 16594,
-    "title": "【工具自荐】markie：直接整理 Chrome 现有书签的浏览器扩展",
-    "content": "markie 是我开发的 Chrome 扩展，用来查找和整理浏览器里已有的书签。\n\n- 安装：https://chromewebstore.google.com/detail/dhkekdogiabacbbecemligafeihekmmk\n- 介绍：https://markie-extension.vercel.app/?lang=zh-CN\n\n![markie 卡片视图](https://markie-extension.vercel.app/promo/zh_CN/01-previews.png)\n\n它通过 Chrome 的书签接口直接读写，不需要注册账号或导入数据。\n\n- 侧栏显示文件夹树和每个文件夹的书签数量\n- 按标题或网址搜索，结果里显示所在文件夹\n- 按日期、名称或网站排序\n- 多选后批量移动或删除\n- 列表和卡片两种视图，卡片可以显示网页预览图（默认关闭）\n\n免费，支持简体中文等 10 种语言。",
-    "created_at": "2026-12-30T09:36:03Z",
-    "labels": [],
-    "url": "https://github.com/ruanyf/weekly/issues/16594"
-  },
-  {
-    "id": 16593,
-    "title": "SMZDK 每日脉络：全球 150+ 一手外媒的中文早晚报与持续事件追踪（附免费 RSS 与 GitHub 自动归档）",
-    "content": "推荐一个自己维护的中文全球信息脉络工具：**SMZDK · 每日脉络**。\n\n平时追踪全球政经、财经、科技与 AI 动态时，传统 RSS 信息太碎，新闻 App 又多是算法与二手搬运，最难看清**一个持续发酵的大事件今天相比昨天到底新增了什么事实**。\n\n这个工具每天北京时间 08:00（早报）与 18:00（晚报）自动从 150+ 全球一手媒体去噪聚类，提炼编辑判断与核心主线，并将跨天重大事件串联成「新增事实 / 状态变化 / 仍待确认」的追踪时间线，每周日晚自动生成跨周复盘。\n\n以下入口均无需注册、直接免费可用：\n- 在线免登试读：https://smzdk.top/daily-brief?utm_source=ruanyf\n- 持续事件追踪时间线：https://smzdk.top/daily-brief/threads?utm_source=ruanyf\n- 免费公开精简 RSS（支持 Folo / Inoreader / Reeder）：https://smzdk.top/rss/daily-brief.xml\n- GitHub 每日 Markdown 自动归档仓库：https://github.com/FreeMind-LJ/daily-global-brief\n- Telegram 公开频道：https://t.me/smzdk_brief\n\n**1. 每日脉络（早晚报总览与编辑判断）**\n\n<img width=\"2814\" height=\"1482\" alt=\"smzdk-daily-brief-preview\" src=\"https://github.com/user-attachments/assets/74616be4-4007-433f-8f8a-3c1112216228\" />\n\n**2. 持续事件追踪时间线（跨天新增事实与状态变化）**\n\n<img width=\"2814\" height=\"1482\" alt=\"smzdk-threads-preview\" src=\"https://github.com/user-attachments/assets/bddf3484-a32c-4c7e-8a68-496c66b85a4a\" />",
-    "created_at": "2026-12-30T09:35:57Z",
-    "labels": [],
-    "url": "https://github.com/ruanyf/weekly/issues/16593"
-  },
-  {
-    "id": 16592,
-    "title": "【文章自荐】从借书看懂本体、知识图谱和 RAG",
-    "content": "[从借书看懂本体、知识图谱和 RAG](https://meorvo.com/zh/docs/introduction/) 是 Meorvo 文档的第一章。项目方自荐，全文可直接阅读，无需注册。\n\n你和朋友各借了一本《小王子》。周一，朋友把还书回执转给你。图书馆的 AI 助手找到了借阅须知，也找到了写着“《小王子》已归还”的回执。两份资料都没错，它能据此判断你床头那本书也还了吗？\n\n文章带你沿着两条路径核对记录。沿着你的借阅记录走到馆藏号 031，沿着朋友的回执走到 082。两条路最后都通向同一部作品。顺着这个例子，读者可以看懂本体怎么定义对象，知识图谱怎么记录事实，以及检索缺了哪条证据时，助手该停下来追问。\n\n章末还留了一道题。图书馆要办译者见面会，只想邀请读过某个中文译本的人。只记录作品和馆藏号，够用吗？\n",
-    "created_at": "2026-12-30T09:26:10Z",
-    "labels": [],
-    "url": "https://github.com/ruanyf/weekly/issues/16592"
-  },
-  {
-    "id": 16591,
-    "title": "【工具自荐】六种耗材、三家报价，为什么逐项挑最低价会多付 38 元？",
-    "content": "做了一个[采购比价试算台](https://caigou-bijia.sunxiaochuan777.chatgpt.site/quotes/)，可以拖动三家运费，看最便宜的下单方案在什么地方发生变化。打开就是一组虚构报价，手机和电脑都能试。\n\n拿缓冲纸和自封袋举例。把它们从 B 挪到 C，货款分别少 12 元和 18 元，但 C 需要单独发货，运费 68 元。其余四种仍由 A、B 供货。这样一来，逐项挑最低要付 1,840 元，只找 A、B 两家反而只付 1,802 元。\n\n可以把 C 的运费拉到 30 元，两种方案打平。再减 1 元，三家一起买更省。\n\n**怎么从最多 729 种分法缩到 7 次比较？**\n\n每项只交给一家，每家只收一次固定运费。先按起订量和单项附加费算好各行实际货款。三家有 7 个非空子集，在每个子集内逐行选货款最低的可用报价，缺项就跳过这组，最后只给实际用到的商家加运费。\n\n取最优分法用到的那组商家，在这组里重新逐行挑最低，货款不会增加，用到的商家也不会变多，所以总额不会更高。这个办法依赖运费固定且非负、各行能独立选。遇到满额包邮、跨品满减或整单起订额，就要另算。\n\n站里还可以[按出餐份数比较整箱订货](https://caigou-bijia.sunxiaochuan777.chatgpt.site/cases/)。网页计算免费，免登录，报价在浏览器里算。另有可选的付费 Excel 表和餐饮离线版。",
-    "created_at": "2026-12-30T09:25:36Z",
-    "labels": [],
-    "url": "https://github.com/ruanyf/weekly/issues/16591"
-  },
-  {
-    "id": 16590,
-    "title": "【工具自荐】BranchPaper，Markdown 转 PDF 时如何检查长表格有没有漏行？",
-    "content": "我参与了 [BranchPaper](https://branchpaper.com/markdown-to-pdf) 的开发。这次想分享一个适合自己复测的例子。\n\n把一张 52 行的借阅清单导出成 PDF，最后一行还在，能说明中间也没丢吗？我们给每一行编了连续的编号，从 LIB-001 到 LIB-052，然后在导出的文件里逐一核对。\n\n1. [打开可编辑的 52 行表格](https://branchpaper.com/markdown-to-pdf#case-inventory)，先选 A4，点击 Download PDF，再切换成 Letter 下载一次。\n2. 查看第二页的第一条数据。这个样本在 A4 上从 LIB-026 开始，在 Letter 上从 LIB-024 开始。\n3. 搜索 LIB-049，它在 A4 的第 2 页、Letter 的第 3 页。两份文件的 52 个编号都完整、顺序一致。修改行高或内容后，分页会随之变化。\n\n[原始 Markdown 和两种纸型的 PDF 对照](https://branchpaper.com/guides/markdown-pdf-examples#inventory)也可以直接看。\n\n工具是英文界面，文稿在浏览器本地处理，单份 PDF 免费、免登录、无水印。远程图片只保留替代文字。另有一次性 6 美元的批量思维导图导出，以上步骤都不需要购买。\n\n本次投稿使用 AI 辅助整理和自动化测试。",
-    "created_at": "2026-12-30T09:14:58Z",
-    "labels": [],
-    "url": "https://github.com/ruanyf/weekly/issues/16590"
-  },
-  {
-    "id": 16589,
-    "title": "【开源自荐】splash-m1-turbo：把 5 年前老 M1 Max 本地跑 35B 编码模型的首轮工具回调从 408 秒压到 2 秒",
-    "content": "最近大家都在晒 M4 / M5 新机跑本地大模型，我手里这台服役五年的老 M1 Max（24 核）平时跑 35B 编码 Agent 却一直很憋屈。只要上下文一拉长，光等首轮工具回调就得干坐六分多钟（实测 408.1 秒），根本没法真拿来写代码。\n\n这段时间折腾 Metal 4、ANE 和本地 MLX 配合加速，把这块硬骨头啃下来了，顺手开源成 **splash-m1-turbo**，分享给同样舍不得换老 M1 的朋友。\n\n### 实机踩出来的前后差异（24 核 M1 Max · Qwen4-35B-A3B）\n\n- **Near 128K 首次工具回调**：从原版干等 **408.1 秒** 压到 **2.0 秒**，编码 Agent 终于能顺畅接话。\n- **结构化 JSON 生成**：实测峰值 **97.2 tok/s**。\n- **64K 长对话（Hermes 会话）**：在 99.9% 提示缓存命中下稳在 **65.7 到 72.0 tok/s**。\n- 实测踩坑、硬件边界和复现命令都摊开写在仓库的 `M1_MAX_TURBO_GUIDE.md` 里，不藏着掖着。\n\n### 不用配环境，打开浏览器就能看实测交互对比\n\n- **国内直连（魔搭创空间）**：https://www.modelscope.cn/studios/audreylee/splash-m1-turbo\n- **海外镜像（Hugging Face Space）**：https://huggingface.co/spaces/auderoy/splash-m1-turbo\n- **GitHub 仓库**：https://github.com/Audrey-cn/splash-m1-turbo\n",
-    "created_at": "2026-12-30T09:08:30Z",
-    "labels": [],
-    "url": "https://github.com/ruanyf/weekly/issues/16589"
-  },
-  {
-    "id": 16588,
-    "title": "【工具自荐】浏览器本地 JSON 格式化、校验与压缩",
-    "content": "一个免费在线 JSON 小工具，可在浏览器内直接粘贴 JSON，进行格式化、语法校验和压缩。适合快速查看接口返回内容或检查 JSON 格式，不需要注册，也不需要把内容上传到服务器。\n\n链接：[JSON 格式化工具](https://dartshell.com/zh-CN/tools/json-formatter-online)\n\n我是 DartShell 的独立开发者 OliverO，这次推荐的是已上线的独立网页工具，并非开源项目。欢迎编辑评估是否适合周刊。",
-    "created_at": "2026-12-30T09:08:05Z",
-    "labels": [],
-    "url": "https://github.com/ruanyf/weekly/issues/16588"
-  },
-  {
-    "id": 16587,
-    "title": "【文章自荐】shadcn 组件的依赖列表为空，为什么安装后多了一个 npm 包？",
-    "content": "在一个没有 `src/lib/utils.ts` 的 React 项目里，用 shadcn 添加 Ripple，清单明明写着 `\"dependencies\": []`，安装后却多出了 `cn@0.5.2`。换成 pnpm 再装一次，结果相同。\n\n原因藏在另一行。`registryDependencies` 指向 `utils`，CLI 会顺着这条引用继续安装。还有一种相反的情况，组件没有新增 npm 包，动效所需的整份场景文档已经装在源码里。\n\n我们核对了 PODIE 当天收录的 1,095 份组件清单。112 份直接依赖为空，其中 15 份引用其他注册表条目，64 份的入口文件里有 iframe 标记，另 33 份两种信号都没有。这个分布只代表这批清单。我们另外选了 7 个例子，用 shadcn 4.24.1 在独立的 React 19 项目里分别安装，每个例子用 npm 和 pnpm 各测一次，再做类型检查和构建。\n\n[英文原文、可筛选的清单和复算命令](https://podie.dev/blog/shadcn-registry-dependencies)\n\n来自 PODIE 项目的自荐，整理和测试有 AI 协助。读者可以下载 JSON，用 Node 复算，过程中不用运行组件源码。\n",
-    "created_at": "2026-12-30T09:05:28Z",
-    "labels": [],
-    "url": "https://github.com/ruanyf/weekly/issues/16587"
-  },
-  {
-    "id": 16586,
-    "title": "【开源自荐】ecommerce-image-video-preflight-checklist：面向电商视觉上架前质检的 MIT 开源规范、4 份 Agent SKILL.md 与 7 款零上传纯浏览器本地工具",
-    "content": "- **项目名称**：`ecommerce-image-video-preflight-checklist`（配套 7 款纯浏览器本地预检工具）\n- **开源地址**：https://github.com/ApexerAI/ecommerce-image-video-preflight-checklist （MIT License）\n- **在线体验**：https://apexerai.com/free-tools?source=ruanyf_weekly （全部 7 款工具免登录、原图留在浏览器本地内存不上传服务器）\n- **项目简介**：\n  整理并开源了一套面向前端开发者与电商视觉团队的多平台（亚马逊、淘宝、拼多多、抖店、Temu、Shopee、Ozon、Shopify）商品图、超长详情图与短视频上架前确定性预检规范，同时把规则做成了 7 个零依赖纯前端浏览器本地工具，帮日常出图交稿前省去反复切图和传后台返工。\n- **可核验核心亮点**：\n  1. **中英双语规范手册 + 4 份标准 Agent `SKILL.md`**：仓内含 2026 多平台规格速查文档与 4 份带 YAML Frontmatter 的开源 `SKILL.md`（覆盖 9:16 短视频防小字变糊、白底检边与竖拍补白、ICC/EXIF/透明 PNG/XMP 排障、多平台批改尺寸与长图切图），可直接接入 AI 编码或 Agent 工作流；\n  2. **纯浏览器本地零上传落地**：7 款工具全部基于原生 HTML5 Canvas、`DataView` 二进制头解析与零依赖 Method-0（`STORE`）ZIP 打包运行在本地内存——含破解 `16,384px` 单画布上限的超长图 `±15%` 留白行避字切图与 `<25%` 短尾合并、透明 PNG 假透明棋盘格与黑白双底查白边、只读 JPEG/PNG/WebP 的 XMP/ICC/EXIF 诊断以及 `16:9 → 9:16` 视频安全区预览；\n  3. **坦诚标明工程边界**：工具明确提示浏览器 Canvas 重编码导出 JPG 会自动清除原图 XMP/EXIF 元数据（需留痕时导出后另行复核），且本地预检仅作工程辅助，不替代各平台实时审核。\n\n<img width=\"3584\" height=\"1836\" alt=\"APEXER 7 款纯浏览器本地电商视觉预检工具总览\" src=\"https://github.com/user-attachments/assets/ba4b01b9-2828-4802-b7fd-e4809da35760\" />",
-    "created_at": "2026-12-30T08:44:57Z",
-    "labels": [],
-    "url": "https://github.com/ruanyf/weekly/issues/16586"
-  },
-  {
-    "id": 16585,
-    "title": "【开源自荐】猫窝 Meow：手机、电脑、电视、NAS 同源的开源跨端影视客户端",
-    "content": "猫窝 Meow 是一个 GPL-3.0 开源的跨端影视客户端，一套前端覆盖 Web、Windows、macOS、iOS、Android TV 和飞牛 fnOS，手机、电脑、电视、NAS 共用同一套界面和观看进度。\n\n主要特点：\n\n- 跨端同源：六个平台同一套前端与设置，观看进度可通过 WebDAV 跨设备同步\n- 开放源生态：兼容 TVBox / CatVod / Fongmi 的配置与源包（jar / drpy / Python），不内置第三方片源，内容源由用户自行导入\n- 播放：HLS / DASH / HTTP-FLV、自动换线、续播、字幕、投屏、多源弹幕\n- 直播与片库：IPTV / 网页直播聚合与 EPG；10 家网盘 + WebDAV / SMB / 本地片库，海报刮削与按需转码\n- 内置哔哩哔哩、红果短剧、豆瓣等入口\n\nGitHub：https://github.com/upchr/meow\n文档：https://upchr.github.io/meow/\n\n![首页](https://raw.githubusercontent.com/upchr/meow/main/docs/screenshots/readme-home.jpg)\n![播放页](https://raw.githubusercontent.com/upchr/meow/main/docs/screenshots/readme-player.jpg)",
-    "created_at": "2026-12-30T08:35:23Z",
-    "labels": [],
-    "url": "https://github.com/ruanyf/weekly/issues/16585"
-  },
-  {
-    "id": 16584,
-    "title": "【开源自荐】git-whatelse：藏起一次提交里的一个文件，能用 Git 历史把它找回来吗？",
-    "content": "[Vite 的一次提交](https://github.com/vitejs/vite/commit/3567471998e3da315675086f44368e266c9c0e33)改了两个文件。如果只告诉你第一个是 `src/node/utils.ts`，你会去检查哪个文件？\n\n[git-whatelse](https://github.com/pengyuyan255/git-whatelse) 把对应的 `__tests__/utils.spec.ts` 排在第一位。依据很简单，在那次提交之前的样本里，`utils.ts` 改了 30 次，其中 10 次也改了这个测试。\n\n这个小工具用来做提交前的最后一次检查。运行 `git whatelse --staged` 就会列出可能漏改的文件和相关提交号。只用本地 Git 历史，无需模型或 API 密钥。\n\n在 Flask、ripgrep、Vite 的历史里逐个藏起被修改的文件，共做了 1,044 次测试。前三条建议找回了 439 个，按修改频率猜三个文件能找回 191 个。这只能衡量历史文件找回率，遇到锁文件、更新日志也容易误判。\n\n[在线猜五题](https://pengyuyan255.github.io/git-whatelse/?set=1&lang=zh) · [中文说明和回测方法](https://github.com/pengyuyan255/git-whatelse/blob/main/README.zh-CN.md)\n\n项目和本次投稿均有 AI 参与，已用固定版本的公开仓库复核示例。",
-    "created_at": "2026-12-30T08:33:05Z",
-    "labels": [],
-    "url": "https://github.com/ruanyf/weekly/issues/16584"
-  },
-  {
-    "id": 16583,
-    "title": "【开源自荐】skillvet：零依赖 AI Agent Skill 供应链防火墙与宿主机 3 秒自检工具（含 240 仓 / 13,193 个 Skill 实测审计）",
-    "content": "- **项目名称**：skillvet\n- **项目地址**：https://github.com/wasabihu/skillvet\n- **开源协议**：MIT\n- **项目简介**：面向 Claude Code、Cursor、Codex、Antigravity 等 AI 编程工具的零依赖 Skill 供应链防火墙（纯 Python 3.9+ 标准库、零 LLM 调用、支持离线运行）。\n- **核心特点**：\n  1. **防自删宿主机取证（`skillvet audit-host`）**：不止扫技能目录，同步只读核查锁文件与 zsh/bash/fish/PowerShell 历史记录（自动脱敏密钥），3 秒排查已自删的可疑安装链。\n  2. **运行前硬拦截（`PreToolUse` Hook）**：直接拦截 Agent 在未经确认时静默执行 `npx skills add -y` 或远程 `curl | sh` 下载执行。\n  3. **零落盘安装与升级漂移阻断（`safe-add` / `verify`）**：通过 `git clone --bare` 内存流式预检，安装后写入 SHA-256 哈希锁文件与只读权限，升级时若新增未批准的外连域名或篡改宿主机 Hook 配置会自动拦截。\n  4. **附实战审计报告**：已对 240 个公开仓库、13,193 个 Skill 完成只读审计，并公开拆解了真实风险边界与 6 类误报修复细节。\n- **免安装体验**：`uvx --from agent-skillvet skillvet audit-host`\n- **演示截图**：\n\n![skillvet host forensics and PreToolUse guard demo](https://raw.githubusercontent.com/wasabihu/skillvet/main/docs/assets/skillvet-demo.png)",
-    "created_at": "2026-12-30T08:24:13Z",
-    "labels": [],
-    "url": "https://github.com/ruanyf/weekly/issues/16583"
-  },
-  {
-    "id": 16582,
-    "title": "[自荐] IPI6：免费免登录的在线 IP 纯净度、ASN 路由历史与网络泄露检测工具",
-    "content": "**项目名称**：IPI6\n**在线地址**：https://ipi6.com/\n**一句话介绍**：免费免登录的在线 IP 质量与网络环境诊断工具，适合开发、运维及跨境网络排查。\n\n**为什么做这个工具？**\n平时排查服务器出口、代理线路和网络隐私泄露时，常见工具要么限制较多、要么只给一个不透明的黑盒分数。所以我维护了一个开箱即用的免费网页工具，把底层可核验的公开信号集中展示出来：\n\n1. **IP 归属与质量检测**（https://ipi6.com/ip-quality ）：支持自动检测当前出口或手动查询任意 IPv4/IPv6，查看归属地、网络类型（家庭宽带 / 静态 ISP / IDC 机房 / 原生 IP）、代理特征，以及 **ASN 路由历史与注册分配历史**，方便自己交叉判断。\n2. **DNS / WebRTC / 多出口泄露检测**（https://ipi6.com/ip-leak ）：同步核对多节点公网出口、DNS 解析器所在地与 WebRTC 暴露风险。\n3. **浏览器指纹一致性与海外出口测速**（https://ipi6.com/ip-fingerprint 、https://ipi6.com/ip-speed ）：检查系统时区、语言、Canvas/WebGL 等环境一致性，并测试当前连接下载、上传与延迟。\n4. **免注册免费使用**：无需登录，移动端零广告图加载，桌面端支持一键截图保存。\n\n欢迎大家实测体验，如果遇到归属地偏差或功能建议也欢迎随时反馈！\n\n<img width=\"1920\" height=\"991\" alt=\"image\" src=\"https://github.com/user-attachments/assets/7997ec4e-8823-44f2-a9a4-bfaad3d513cd\" />\n\n<img width=\"1920\" height=\"991\" alt=\"image\" src=\"https://github.com/user-attachments/assets/a124ecc6-3ac0-4596-ae84-aadc44cec36c\" />\n\n<img width=\"1920\" height=\"991\" alt=\"image\" src=\"https://github.com/user-attachments/assets/ebc4378b-359e-4827-a7a4-e122c91dc8a6\" />\n\n<img width=\"1920\" height=\"991\" alt=\"image\" src=\"https://github.com/user-attachments/assets/199128b5-810a-4b68-aa6d-100a1ffc2cc7\" />",
-    "created_at": "2026-12-30T08:04:40Z",
-    "labels": [],
-    "url": "https://github.com/ruanyf/weekly/issues/16582"
-  },
-  {
-    "id": 16581,
-    "title": "Mochi Cheeks Maker：浏览器里的「麻薯脸颊（Mochi Hoppe）」图片捏脸弹性互动工具",
-    "content": "介绍一个纯前端的轻量小工具 **Mochi Cheeks Maker**，用来在任意照片或插画上涂抹出柔软区域（如脸颊），拖动拉伸后松手，涂抹区域会按软体弹簧物理效果回弹抖动，类似日本流行的 Mochi Hoppe（麻薯脸颊）玩具效果。\n\n**主要特点：**\n- **手动涂抹控制区域**：支持上传 JPEG、PNG、WebP（最大 20 MB）或直接试玩内置示例图，可自由调节画笔大小，只让涂抹部位形变，不依赖人脸识别，也不影响眼镜、五官线条和背景，自拍、宠物照、Q 版插画都能玩。\n- **无 AI 生成、纯本地运行**：不做图像生成或重绘，仅在浏览器本地网格上做物理形变；照片不上传服务器，关闭标签页即清空，无需注册、免费、无水印。\n- **桌面与移动端可用**：支持桌面浏览器以及 iPhone / Android 的 Safari、Chrome 触屏拖动。目前为实时交互版本，暂不提供 GIF/MP4 录制导出，可截图保存喜欢的瞬间。\n\n**在线体验**：[Mochi Cheeks Maker](https://mochicheeksmaker.com/?utm_source=ruanyf_weekly&utm_medium=referral&utm_campaign=cold_start&utm_content=bl_31900a41-65e)\n\n<img width=\"1270\" height=\"760\" alt=\"gallery\" src=\"https://github.com/user-attachments/assets/ac5740d0-db47-4ae5-a7eb-66aee2d0728a\" />",
-    "created_at": "2026-12-30T08:04:23Z",
-    "labels": [],
-    "url": "https://github.com/ruanyf/weekly/issues/16581"
-  },
-  {
-    "id": 16580,
-    "title": "【工具自荐】Shorvo：用文案制作英文 YouTube Shorts 的 Windows 软件",
-    "content": "[Shorvo](https://shorvostudio.com/?utm_source=ruanyf&utm_medium=community) 是一款 Windows 桌面软件，用文案制作英文 YouTube Shorts。适合想做英文频道、但不想自己配音的人。\n\n![Shorvo 编辑器：按文案逐句挑选画面](https://shorvostudio.com/assets/102-step-editor.png)\n\n用法很简单：\n\n1. 粘贴英文文案；\n2. 软件生成英文旁白和字幕；\n3. 软件为每一句文案推荐真实的视频画面，由你决定用哪一个，以及从第几秒开始；\n4. 在自己的电脑上导出 1080p 竖屏视频。\n\n不需要申请或填写 API key，也不需要独立显卡。\n\n使用前请了解：\n\n- 旁白和界面目前只有英文，没有中文；\n- 只支持 64 位 Windows 10 / 11，内存至少 8 GB，安装包约 816 MB；\n- 查找画面时需要联网，并且要能访问 YouTube；\n- 不是开源软件。免费版每 24 小时可以做 3 个视频，带小水印，不需要绑定银行卡。付费版每月 9.99 美元，或一次性 129.99 美元。\n\n我们是 Shorvo 的开发团队，欢迎提意见。",
-    "created_at": "2026-12-30T08:02:01Z",
-    "labels": [],
-    "url": "https://github.com/ruanyf/weekly/issues/16580"
-  },
-  {
-    "id": 16579,
-    "title": "【开源自荐】HQRender.js：22KB 零依赖 WebGL 2 渲染器与纯本地 4K GLB 3D 摄影棚",
-    "content": "- **在线体验（纯本地 3D 摄影棚）**：https://hqrender.laoke.ai/ （GitHub Pages 镜像：https://kevinke93.github.io/hqrender-js/）\n- **开源仓库**：https://github.com/KevinKE93/hqrender-js （MIT 协议）\n- **百万面实战案例**：https://watchlab.laoke.ai/ （百达翡丽 5078R 三问腕表，99 万三角面实时拆解与报时）\n- **npm**：`npm install hqrender-js`\n\n**简介：**\n\n在网页里做一个能旋转、切材质、出透明底商品图的 3D 查看器，拉入 Three.js 全家桶通常要 160 KB 以上（gzip）。**HQRender.js** 是一个零运行时依赖的轻量级 WebGL 2 渲染器（核心 **22.1 kB** gzip，1.1.0 自适应查看器 **36.4 kB** gzip），支持 JavaScript 和 TypeScript。\n\n我们同步做了一个纯本地运行的浏览器 3D 摄影棚：打开网页，直接把电脑里的 `.glb / .gltf / .obj / .sgl` 模型或 `.hdr` 环境光拖进画布，就能实时切换黄金、拉丝钢、陶瓷、皮革、玻璃、哑光塑料等材质，调整 Cook–Torrance 物理光照、清漆、折射与色散，并一键导出 **4K 透明底 PNG** 商品图。所有解码和渲染都留在本地 WebGL 2，文件不会上传到任何服务器。\n\n**核心特点：**\n- **极轻、零依赖**：核心 22.1 kB gzip，同场景查看器体积比 Three.js 小 78%，同时提供 130 KB 级的离线单文件工作台 HTML。\n- **1.1.0 物理画质与光学**：按需开启 Cook–Torrance 直接高光、GGX 环境光预过滤、车漆清漆、局部动态阴影、湿路倒影与前镜片双界面折射色散。\n- **AI 编程友好**：包内与官网根目录提供 `llms.txt`，一句话就能让 Claude Code / Codex / Cursor 完成接入。\n\n**实渲效果预览（HQRender.js 1.1.0 · WebGL 2 · 4× MSAA）：**\n\n![35mm 镜头双界面物理折射与镜组拆解](https://raw.githubusercontent.com/KevinKE93/hqrender-js/main/benchmarks/screenshots/lens-demo.webp)\n\n![百达翡丽 5078R 三问腕表 99 万三角面实渲与拆解](https://raw.githubusercontent.com/KevinKE93/hqrender-js/main/benchmarks/screenshots/watch-demo.webp)\n\n![同一台音箱的六种材质预设](https://raw.githubusercontent.com/KevinKE93/hqrender-js/main/benchmarks/screenshots/finishes.png)\n\n（@KevinKE93 与 @7heaven 自荐）\n",
-    "created_at": "2026-12-30T08:02:00Z",
-    "labels": [],
-    "url": "https://github.com/ruanyf/weekly/issues/16579"
-  },
-  {
-    "id": 16578,
-    "title": "【工具自荐】IsIPOK，用一行 curl 查看服务器的公网出口",
-    "content": "我做了个小工具 [IsIPOK](https://isipok.com/)。连上服务器后，执行下面这行命令，就能看到当前公网出口的纯文本摘要。\n\n```sh\ncurl https://isipok.com\n```\n\n用浏览器打开同一个网址，可以展开看每项判断的依据。比如下图里，一家数据源把网络标为住宅，而 BGP 记录显示，部分上游是托管商。前者是数据库标签，后者描述路由关系，单凭一项很难判断实际接入方式。\n\n![IsIPOK 网页报告示例，网络类型标签与 BGP 上游记录](https://raw.githubusercontent.com/RogueAI2077/isipok/main/docs/assets/forensics-overview.png)\n\n另外写了一个 [MIT 开源的 Node.js CLI](https://github.com/RogueAI2077/isipok)，支持批量对比和 JSON 输出。",
-    "created_at": "2026-12-30T08:00:13Z",
-    "labels": [],
-    "url": "https://github.com/ruanyf/weekly/issues/16578"
-  },
-  {
-    "id": 16577,
-    "title": "【自荐】日迹 Daywake：纯本地多 AI 编程工具额度监控与 2026 年度 AI 报告（Mac / Windows）",
-    "content": "**项目名称**：日迹 Daywake\n\n**官网**：https://daywake.website/?ref=ruanyf （GitHub 展示页与 Homebrew 安装：https://github.com/zhangcheng2004/daywake ）\n\n**简介**：\n面向重度 AI 编程用户的纯本地桌面工具（支持 macOS Apple Silicon 与 Windows x64，免费免登录）：\n\n1. **多 AI 工具 5h/7d 实时额度监控与转用建议**：统一盯着 Claude Code、Codex、Cursor、Antigravity、OpenCode、Gemini CLI、Kimi CLI、Copilot CLI 等 10 款工具的剩余额度与重置倒计时，快耗尽时提前提醒并提示当前余量最足的替换工具。\n2. **2026 年度 AI 报告（30 秒本地扫描）**：不用提前记账，新安装打开即可直接扫描本机 2026 全年 AI 日志，生成 3D 算力藏品海报、12 个月主力工具演变与扣除缓存写入成本后的真实净省钱核算。\n3. **本地隐私优先**：全部解析在本地完成，只读取 Token 计数、模型名、时间戳与缓存字段，不上传对话正文与代码；macOS 安装包已通过 Apple Developer ID 签名与公证，支持 `brew install --cask` 安装。\n\n![2026 年度 3D 算力报告](https://raw.githubusercontent.com/zhangcheng2004/daywake/main/assets/annual-report-3d.jpg)\n\n![多 AI 工具实时额度与转用提示](https://raw.githubusercontent.com/zhangcheng2004/daywake/main/assets/quota-monitor.jpg)\n",
-    "created_at": "2026-12-30T07:59:52Z",
-    "labels": [],
-    "url": "https://github.com/ruanyf/weekly/issues/16577"
-  },
-  {
-    "id": 16576,
-    "title": "【开源自荐】Drawing Studio：把 Google Colab 显卡和 Google Drive 变成你的私人 AI 画图与大模型工作台",
-    "content": "- **开源仓库**：https://github.com/TizenryA/drawing-studio-release\n- **各平台发行包下载（Releases）**：https://github.com/TizenryA/drawing-studio-release/releases\n- **在线界面预览（纯前端模拟，免部署）**：https://tizenrya.github.io/drawing-studio-release/\n- **开源协议**：GNU AGPL-3.0\n\n### 为什么做这个工具？\n平时想自己跑 ComfyUI 画图、生成视频，或者挂个私人开源大模型，长期租一张显卡服务器太贵了，闲着也在扣钱。如果用 Google Colab 按需买点算力（Compute Units）来跑，每次手敲 Notebook、重新下几十 GB 的模型、手动导图又太折腾。\n\n所以我写了 **Drawing Studio**，把“平时管理”和“显卡算力”拆开：\n- **管理端装在你自己的设备上**：普通电脑、小内存 VPS，甚至一台旧安卓手机都能常驻运行；\n- **模型和成品存自己的 Google Drive**：关机了也不丢数据；\n- **真要用显卡时才开机**：点一下按钮自动拉起 Colab GPU 跑 ComfyUI 或大模型，空闲一段时间自动关机，尽量不浪费算力额度。\n\n### 主要能干嘛？\n1. **不开显卡也能用，用完自动关机**：没开 GPU 时也能正常整理图库、调提示词、编排任务；开机后支持监控剩余额度、显存占用和空闲自动停机。Colab 算力账号和 Google Drive 网盘账号可以分开绑定。\n2. **画图、视频、私有大模型一套搞定**：把 ComfyUI 常用参数做成了手机和电脑都好点的简洁界面（同时也保留原生 ComfyUI 入口，方便自己改节点）；同一套工具里也能启动开源大模型，并直接对外提供 OpenAI 兼容接口，方便接进自己的脚本或开发工具里用。\n3. **模型直接存网盘，不撑爆本地硬盘**：内置了常用公开模型清单，可以直接流式传进 Google Drive，不用先下到自己电脑或手机再上传，也不占本地磁盘空间；图库支持缩略图预览和按项目文件夹归档。\n4. **全平台都有开箱即用的发行包**：提供 Windows、macOS、Docker（amd64 / arm64）、Termux 压缩包，还做了一个**独立的 Android APK**（里面直接打包了完整的 Python 和前后端），手机装完就能直接跑，不用额外买服务器。\n\n### 界面截图\n\n![绘图工作台（桌面端与手机端）](https://raw.githubusercontent.com/TizenryA/drawing-studio-release/main/docs/showcase/01-draw-and-mobile.png)\n\n![按需开 Colab 显卡与空闲自动关机](https://raw.githubusercontent.com/TizenryA/drawing-studio-release/main/docs/showcase/02-colab-gpu-scheduler.png)\n\n![私有开源大模型与 OpenAI 兼容接口](https://raw.githubusercontent.com/TizenryA/drawing-studio-release/main/docs/showcase/03-private-llm-api.png)\n\n![Google Drive 图库归档与公开模型流式直传](https://raw.githubusercontent.com/TizenryA/drawing-studio-release/main/docs/showcase/04-drive-storage-gallery.png)\n\n披露：我是这个项目的作者，欢迎大家去 [Releases](https://github.com/TizenryA/drawing-studio-release/releases) 下载对应平台的发行包体验，有任何建议或遇到问题都欢迎提 Issue 反馈！",
-    "created_at": "2026-12-30T07:58:23Z",
-    "labels": [],
-    "url": "https://github.com/ruanyf/weekly/issues/16576"
-  },
-  {
-    "id": 16575,
-    "title": "【自荐】uPet：在浏览器侧栏陪你专注、休息时陪你接球的虚拟宠物",
-    "content": "我是 uPet 的开发者。写代码时想让宠物安静待着，休息时又想和它玩一会儿，所以我们把番茄钟和养宠放进了同一个浏览器侧栏。\n\n开始专注后，宠物会安静坐下，喂食和玩具暂时收起。默认 25 分钟结束，它会挥手提醒你休息。休息时可以用方向键移动羽毛，按空格让它扑过去。隔几天再回来，之前累计的相处天数也会保留。\n\n支持桌面版 Chrome 和 Edge。基础养宠和专注计时免费，无需登录。可选的 AI 对话需要登录，有免费额度和付费套餐。\n\n[网页试玩接球](https://www.upet.cc/browser-pet) · [逗羽毛演示（10 秒）](https://www.upet.cc/demos/zh-feather.mp4) · [Chrome 应用商店](https://chromewebstore.google.com/detail/jkimjffbaefnbcmiimdeiocoikhkdleb)\n",
-    "created_at": "2026-12-30T07:58:08Z",
-    "labels": [],
-    "url": "https://github.com/ruanyf/weekly/issues/16575"
-  },
-  {
-    "id": 16574,
-    "title": "【开源自荐】launch-readiness：网站上线前，看看搜索引擎和聊天软件能读到什么",
-    "content": "项目地址：https://github.com/LaunchYay/launch-readiness\n在线使用：https://launchyay.com/check （免费，不用注册，界面是英文）\n\n网站准备上线时，有些小问题很容易漏掉：测试环境留下的 `noindex`，`robots.txt` 挡住了搜索引擎，分享图片打不开，标题还是模板自带的，关掉 JavaScript 以后页面是空的，链接指向 404。自己在浏览器里看，往往看不出来。\n\nlaunch-readiness 会像搜索引擎或聊天软件那样读取首页，然后列出要改的地方，分成 `MEND`（要改）、`LOOK`（看一下）和 `OK` 三类。\n\n- 只有一个 Python 文件，没有依赖，不用安装\n- 可以检查本地服务器，比如 `http://localhost:3000`\n- `--json` 输出数据；有问题时退出码为 1，可以放进 CI\n- 读不到的内容会写明读不到，不会当成错误\n- MIT 许可证\n\n```sh\ncurl -O https://raw.githubusercontent.com/LaunchYay/launch-readiness/main/check_page.py\npython3 check_page.py https://example.com\n```\n\n![检查结果示例](https://raw.githubusercontent.com/LaunchYay/launch-readiness/main/demo/check.png)\n\n我们是这个工具的开发者 LaunchYay，欢迎提意见。\n",
-    "created_at": "2026-12-30T07:52:29Z",
-    "labels": [],
-    "url": "https://github.com/ruanyf/weekly/issues/16574"
-  },
-  {
-    "id": 16573,
-    "title": "【开源自荐】16 路监控，什么时候一台 24 路盒子也不够用？",
-    "content": "项目方自荐。我们把一个容易算错的视频工程问题做成了[一张可以离线打开的网页](https://github.com/666echo/xuluvision-integration-examples/blob/main/sizing.html)。\n\n假设车间有 16 路摄像头，都要检测安全帽。只在违规时发一张截图，和把 16 路画面全部画上检测框、实时推到大屏，是两种不同的负载。\n\n以我们这组设备为例，24 路指的是分析容量，带框视频最多同时输出 12 路。只给大屏送 4 路时，1 台 16 路盒子就够；改成全送，换成单台 24 路也不够，反而可以用 2 台 8 路分别处理。这里算的是通道路数，不是芯片性能测试。\n\n网页把每种规格按分析、输出分别算一遍，取两者所需台数的较大值。下载后双击即可试，不需要摄像头、账号或网络。也提供 Python 标准库实现，方便替换成自己的设备参数。\n\n[GitHub 项目（MIT）](https://github.com/666echo/xuluvision-integration-examples) · [查看运行截图](https://raw.githubusercontent.com/666echo/xuluvision-integration-examples/d5f5bfd22150d8e152d8b8b00d4e1345d6c148c2/sizing-preview.png)\n",
-    "created_at": "2026-12-30T07:29:56Z",
-    "labels": [],
-    "url": "https://github.com/ruanyf/weekly/issues/16573"
-  },
-  {
-    "id": 16572,
-    "title": "【开源自荐】deckc：2.3 MB 纯 Rust 无头 PPT 编译器，5 ms 将 YAML 编译为原生可编辑 PPTX",
-    "content": "- **项目名称**：deckc\n- **GitHub 地址**：https://github.com/longint2/deckc\n- **在线演练场（无需安装）**：https://longint2.github.io/deckc/\n- **开源协议**：MIT\n\n### 简介\n\n用 AI Coding Agent（Claude Code、Codex、Cursor 等）生成幻灯片时，现有方案通常会遇到三个痛点：基于无头 Chromium / Slidev / Marp 的流水线动辄拉起 400–500 MB 依赖且容易产出不可编辑的栅格截图；直接写 `python-pptx` 脚本遇到文字溢出、卡片遮挡或深底暗字时静默失败；把每页截图分别喂给多模态模型做视觉检查又极度消耗 Token。\n\n**deckc** 用纯 Rust 把做 PPT 变成“编译代码”的确定性闭环（单文件约 2.3 MB，零 Chromium / Node / Python / LibreOffice 依赖）：\n\n- **确定性排版 Linter（`deckc check --json`）**：内置纯 Rust Flexbox/Grid 排版引擎（`taffy`）与真实字形宽度测算（`ab_glyph`），编译前自动检查文字溢出、元素重叠、WCAG 2.1 对比度、图表序列与页面密度，并给出机器可直接执行的 `fix_hint`。\n- **约 5 ms 原生可编辑输出 + 单图 QA 网格（`deckc build`）**：直接输出 100% 原生可编辑 OOXML `.pptx`（形状、图表、表格、图片），同时通过 `resvg` 将整套幻灯片拼为一张 `grid.png`，只需 1 张图的视觉 Token 即可审查整套版面。\n- **存量 `.pptx` 工具链（v0.3.0）**：支持 `inspect` 反向解析任意已有 PPTX 文本与色板、`patch` 在保留母版/版式/媒体资源的前提下无损替换文本，以及 `diff` 输出逐页结构差异。\n- **开箱即用**：v0.3.0 已提供 macOS arm64 / Linux x86_64 / Windows x86_64 预编译二进制、Homebrew Tap 及标准 Agent Skill（`npx skills add longint2/deckc`）。\n\n### 预览效果\n\n![deckc 6 页示例总览网格](https://raw.githubusercontent.com/longint2/deckc/main/assets/v02_grid.png)\n\n### 快速体验\n\n```bash\n# macOS / Linux 通过 Homebrew 安装\nbrew install longint2/tap/deckc\n\n# 初始化 -> 确定性排版检查 -> 编译原生 PPTX 与单图 QA 预览\ndeckc init demo.yaml\ndeckc check demo.yaml --json\ndeckc build demo.yaml -o demo.pptx --preview grid.png --strict\n```\n",
-    "created_at": "2026-12-30T07:21:48Z",
-    "labels": [],
-    "url": "https://github.com/ruanyf/weekly/issues/16572"
-  },
-  {
-    "id": 16571,
-    "title": "DBT Diary Card — 免费在线填写、打印和导出 PDF 的 DBT 日记卡",
-    "content": "推荐一个免费的 DBT 日记卡网页：https://dbtdiarycard.net\n它用来在浏览器里填写标准 DBT diary card：选择日期，把情绪和冲动按 0–5 打分，并勾选当天用过的技能。不用注册，也不用安装应用。填好后可以免费打印或导出 PDF，带到下一次治疗。内容保存在自己的浏览器里，不会上传到服务器。免费卡片保持免费。这是记录工具，不是治疗。",
-    "created_at": "2026-12-30T07:17:45Z",
-    "labels": [],
-    "url": "https://github.com/ruanyf/weekly/issues/16571"
-  },
-  {
-    "id": 16570,
-    "title": "【自荐】AUTOHOT 汽车事件时间线、RSS 与 MCP",
-    "content": "我们做了 [AUTOHOT](https://www.autohot.tech/)，方便读者从几十篇汽车报道里找到真正的新进展。\n\n例如[海口马拉松计时车事件](https://www.autohot.tech/story/41e777d1-df1c-4ce8-b33f-e538755447d3)，从首报往后看，可以区分现场消息、厂方回应和后续评论。每篇都能追溯到原文，多家转述同一段话不代表独立证实。AI 综述只作导读。\n\n可以直接订阅[精选 RSS](https://www.autohot.tech/feed.xml) 或[召回质量 RSS](https://www.autohot.tech/feed/topic/recalls.xml)。也提供[公开 API 和只读 MCP](https://www.autohot.tech/llms.txt)，无需注册。",
-    "created_at": "2026-12-30T07:10:48Z",
-    "labels": [],
-    "url": "https://github.com/ruanyf/weekly/issues/16570"
   }
 ]
